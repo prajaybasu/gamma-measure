@@ -1,5 +1,6 @@
 module
 public import GammaCellSeparation
+import all GammaDiskShape
 
 /-! Identification of the interval verifier's numerical disk geometry with
 the moments and Weil functions in the separation theorem. -/
@@ -90,14 +91,13 @@ only the twelve row entries, the two period constants, and the finite shell
 plus its closed, forward-only integral. -/
 structure Replay (c : DiskCell) (hex : Bool) : Prop where
   integralCounts : c.Counts hex
-  dimension : 8 < (c.A*c.x+1)*(c.verticalDegree+1)
-  order : 10 < c.x
   contraction : c.cost hex+c.growth hex+log 3/c.x < c.numericGain hex
   separation : c.cost hex + (max (c.numericHermite hex+log 64) (c.V*log 64)+c.common hex)+
     log 3/c.x < c.slope/(c.jetScale+1/1000000:ℝ)
 
 theorem Replay.margins {c : DiskCell} {hex : Bool} (data : c.Replay hex)
-    (hp : 2 ≤ chartOmega hex) (nNodes : 2 ≤ c.nodes) (scale : 10 < c.outerTenths) :
+    (hp : 2 ≤ chartOmega hex) (valid : c.valid = true)
+    (nNodes : 2 ≤ c.nodes) (scale : 10 < c.outerTenths) :
     c.Margins hex := by
   have omegaPos : 0<chartOmega hex := by linarith
   have rp : 0≤c.radius hex := by unfold radius; positivity
@@ -110,12 +110,12 @@ theorem Replay.margins {c : DiskCell} {hex : Bool} (data : c.Replay hex)
     rw [cc,cc,gg,data.integralCounts.count]
   constructor
   · rwa [data.integralCounts.count]
-  · have low := data.dimension
+  · have low := (size_bounds_of_valid c valid).1
     rw [Real.le_log_iff_exp_le (by linarith)]
     linarith [Real.exp_one_lt_three]
   · rw [data.integralCounts.count]
     have n : 2 ≤ (c.nodes:ℝ) := by exact_mod_cast nNodes
-    have x := data.order
+    have x := (size_bounds_of_valid c valid).2
     rw [Real.le_log_iff_exp_le (by positivity),show (2:ℝ)=1+1 by norm_num,Real.exp_add]
     have e := Real.exp_one_lt_three
     have bound : Real.exp 1*Real.exp 1 ≤ 9 := by

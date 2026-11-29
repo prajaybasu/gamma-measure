@@ -1,37 +1,14 @@
 module
 public import GammaDegreeCoverage
 import all GammaDegreeCoverage
-public import GammaRowDimensions
+public import GammaDiskShape
+import all GammaDiskShape
 public meta import Lean
 
 /-! The complete row data in the publicly replayable disk certificate. -/
 public section
 open Lean
 namespace GammaMeasure
-
-structure DiskCell where
-  lowerDegree : ℕ
-  upperDegree : ℕ
-  rows : ℕ
-  width : ℕ
-  verticalDegree : ℕ
-  rankTenths : ℕ
-  outerTenths : ℕ
-  jetScale : ℕ
-  slope : ℕ
-  nodes : ℕ
-  sumEnergy : ℕ
-  sumOrdinate : ℕ
-  deriving DecidableEq, Repr
-
-def DiskCell.degreeTriple (c : DiskCell) : ℕ × ℕ × ℕ :=
-  (c.lowerDegree, c.upperDegree, c.slope)
-
-def DiskCell.valid (c : DiskCell) : Bool :=
-  c.lowerDegree > 0 && c.lowerDegree ≤ c.upperDegree && c.rows % 2 == 1 &&
-    c.width % 2 == 1 && 3 ≤ c.rows && c.rows ≤ c.width && c.width ≤ 200000000 &&
-    c.rows ≤ c.verticalDegree && 10 < c.rankTenths && 10 < c.outerTenths &&
-    0 < c.jetScale && 0 < c.slope && 1 < c.nodes && 0 < c.sumEnergy
 
 private meta def parseCells (name : String) : Except String (List (List ℕ)) := do
   let doc ← Json.parse (include_str "disk-certificate.json")

@@ -3,6 +3,14 @@
 !/LICENSE
 !/NOTICE
 !/README.md
+!/Challenge.lean
+!/Solution.lean
+!/comparator.json
+!/formalization.yaml
+!/lakefile.toml
+!/lake-manifest.json
+!/lean-toolchain
+!/scripts/
 !/lean/
 !/paper/
 !/release/
@@ -14,3 +22,4 @@ __pycache__/
 /paper/*
 !/paper/main.tex
 !/paper/main.pdf
+!/uniform-disk/

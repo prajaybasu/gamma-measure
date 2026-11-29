@@ -3,6 +3,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
 \usepackage[hmargin=0.95in,vmargin=0.88in]{geometry}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Effective irrationality measures for Gamma(1/4) and Gamma(1/3)},pdfauthor={Prajay Basu}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -14,38 +15,47 @@
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\Jq}{701\,934\,971\,139\,715\,373\,915}
 \newcommand{\Jt}{319\,102\,607\,999\,910\,413\,669}
+\newcommand{\Jquni}{909\,688\,988\,913\,294\,915\,201}
+\newcommand{\Jtuni}{486\,668\,488\,680\,482\,058\,001}
 \title{Effective irrationality measures for $\Gamma(1/4)$ and $\Gamma(1/3)$}
 \author{Prajay Basu}
 \date{November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every reduced fraction $p/q$ of natural logarithmic height $h=\log\max(|p|,q)\ge10^6$, we prove explicit lower bounds of the form $|\Gamma-p/q|>\exp(-Jh)$ for $\Gamma(1/4)$ and $\Gamma(1/3)$, with $J<7.02\cdot10^{20}$ and $J<3.20\cdot10^{20}$, respectively (and hence the same upper bounds on their irrationality measures). Following the torsion-point Hermite-interpolation architecture of Niedbala Giraudin, we lower the base-field degree via $2$- and $3$-torsion descent, replace the algebraic-group zero estimate with a direct B\'ezout count on $E\times\mathbb P^1$, replace the general transcendence criterion with a short Gram--Schmidt determinant argument, bound the disk-node interpolation products at a single circle point via arithmetic--geometric means, and sum a single root inequality of Diaz over all irreducible factors. An accompanying integer certificate verified in 224-bit directed interval arithmetic supplies the finite-height constants.
+For every integer fraction $p/q$ ($q>0$) of natural logarithmic height $h=\log\max(|p|,q)\ge10^6$, we prove explicit lower bounds of the form $|\Gamma-p/q|>\exp(-Jh)$ for $\Gamma(1/4)$ and $\Gamma(1/3)$, with $J<7.02\cdot10^{20}$ and $J<3.20\cdot10^{20}$, respectively (and hence the same upper bounds on their irrationality measures). Following the torsion-point Hermite-interpolation architecture of Niedbala Giraudin, we lower the base-field degree via $2$- and $3$-torsion descent, replace the algebraic-group zero estimate with a direct B\'ezout count on $E\times\mathbb P^1$, replace the general transcendence criterion with a short Gram--Schmidt determinant argument, bound the disk-node interpolation products via arithmetic--geometric means, and sum a single root inequality of Diaz over all irreducible factors. An accompanying 897-cell integer certificate verified in 224-bit directed interval arithmetic supplies the finite-height constants for Theorem~\ref{th:main} (whose Lean~4 release endpoints are conditional only on that cell-replay premise). Replacing the degree table by a single analytic disk law yields slightly larger effective exponents $J<9.10\cdot10^{20}$ and $J<4.87\cdot10^{20}$ (still improving on Niedbala Giraudin by factors exceeding $3.56\cdot10^5$) that are formalized completely in Lean~4 with zero mathematical hypotheses and no external certificate replay (Theorem~\ref{th:uniform}).
 \end{abstract}
 \noindent\textit{MSC 2020:} 11J82 (Primary); 11J81, 11J89 (Secondary).
+\par\noindent\textit{Keywords:} Irrationality measure, Gamma function, elliptic periods, Hermite interpolation, Lean~4 formalization.
 
 \section{The bounds}
-For $p/q$ in lowest terms with $q>0$, put $h(p/q)=\log\max(|p|,q)$. All logarithms are natural. Note that $h(p/q)\ge10^6$ corresponds to $\max(|p|,q)\ge e^{10^6}\approx10^{434\,294}$; nothing is claimed for smaller heights.
+For a rational number $r=p/q$ written in lowest terms ($q>0$), put $h(r)=\log\max(|p|,q)$. All logarithms are natural. Note that $h\ge10^6$ corresponds to $\max(|p|,q)\ge e^{10^6}\approx10^{434\,294}$. Because the proof in Section~\ref{sec:conv} only uses $\log\max(|p|,q)\le h$ and $h\ge10^6$, it gives $|\Gamma_*-r|>\exp(-J\max(h(r),10^6))$ for every rational~$r$ (directly rescaling $p/q$ by $k=\lceil e^{10^6}/\max(|p|,q)\rceil$ in Theorem~\ref{th:main} already yields the same bound with $\max(h(r),10^6)+\log 2$).
 \begin{theorem}\label{th:main}
 Put $J_{1/4}=\Jq$ and $J_{1/3}=\Jt$.
-If $h=h(p/q)\ge10^6$, then
+If $p,q\in\Z$, $q>0$, and $h=\log\max(|p|,q)\ge10^6$, then
 \[
  \left|\Gamma(1/4)-p/q\right|>e^{-J_{1/4}h},
  \qquad
  \left|\Gamma(1/3)-p/q\right|>e^{-J_{1/3}h}.
 \]
-In particular, for every reduced fraction $p/q$ with $q\ge e^{10^6}$ one has $|\Gamma(1/4)-p/q|>(5q)^{-J_{1/4}}$ and $|\Gamma(1/3)-p/q|>(5q)^{-J_{1/3}}$, and therefore
+In particular, for every $p/q$ with $q\ge e^{10^6}$ one has $|\Gamma(1/4)-p/q|>(5q)^{-J_{1/4}}$ and $|\Gamma(1/3)-p/q|>(5q)^{-J_{1/3}}$, and therefore
 \[
  \mu(\Gamma(1/4))\le J_{1/4},\qquad \mu(\Gamma(1/3))\le J_{1/3}.
 \]
 \end{theorem}
 
-The first explicit bounds, $\mu(\Gamma(1/4))\le10^{143}$ (for $h\ge10^{75}$) and $\mu(\Gamma(1/3))\le10^{151}$ (for $h\ge10^{79}$), are due to Bruiltet~\cite{Bru}, building on Chudnovsky's elliptic-period method~\cite{Chu} and Philippon's transcendence criterion~\cite{Phi97,Phi99}. Recently, Niedbala Giraudin~\cite{Gir} reported $\mu(\Gamma(1/4))\le3.24\cdot10^{26}$ (for $h\ge5.4\cdot10^7$) and $\mu(\Gamma(1/3))\le1.74\cdot10^{26}$ (for $h\ge4.7\cdot10^7$). Theorem~\ref{th:main} sharpens these exponents by factors exceeding $4.6\cdot10^5$ and $5.4\cdot10^5$, respectively, while lowering the explicit height threshold to $10^6$.
+\begin{theorem}[Table-free uniform disk law]\label{th:uniform}
+Put $J_{1/4}^{\mathrm{uni}}=\Jquni$ and $J_{1/3}^{\mathrm{uni}}=\Jtuni$.
+The conclusions of Theorem~\ref{th:main} hold with $J_{1/4}^{\mathrm{uni}}$ and $J_{1/3}^{\mathrm{uni}}$ in place of $J_{1/4}$ and $J_{1/3}$.
+\end{theorem}
+\noindent Theorem~\ref{th:uniform} is proved in Section~\ref{sec:uniform} from a single closed-form disk law across all degrees up to $D_{1/4}=7\cdot10^{10}$ and $D_{1/3}=4.5\cdot10^{10}$, with no degree table or external interval verifier.
 
-We follow the architecture of Niedbala Giraudin~\cite{Gir}---specifically, Taylor jets at torsion points (including the $3$-torsion point $(2\omega+\omega_2)/3$ and its $|\sigma(z_0)|=e^{\pi\sqrt3/9}$), lattice-disk interpolation nodes, Hermite interpolation with the Blaschke factor $r(z-y)/(r^2-\bar yz)$ and lattice-rearrangement lower bound $L=\sum\log d_i$, the real Dirichlet box, the scaling $t=mh$ with chart degrees $c\in\{4,3\}$, and interval-verified geometric degree cells---and introduce five refinements:
+The first explicit bounds, $\mu(\Gamma(1/4))\le10^{143}$ (for $h\ge10^{75}$) and $\mu(\Gamma(1/3))\le10^{151}$ (for $h\ge10^{79}$), are due to Bruiltet~\cite{Bru}, building on Chudnovsky's elliptic-period method~\cite{Chu} and Philippon's transcendence criterion~\cite{Phi97,Phi99}. Recently, Niedbala Giraudin~\cite{Gir} reported $\mu(\Gamma(1/4))\le3.24\cdot10^{26}$ (for $h\ge5.4\cdot10^7$) and $\mu(\Gamma(1/3))\le1.74\cdot10^{26}$ (for $h\ge4.7\cdot10^7$). Theorem~\ref{th:main} sharpens these exponents by factors exceeding $4.6\cdot10^5$ and $5.4\cdot10^5$, respectively (and Theorem~\ref{th:uniform} by factors exceeding $3.56\cdot10^5$ and $3.57\cdot10^5$), while lowering the explicit height threshold to $10^6$.
+
+We follow the architecture of Niedbala Giraudin~\cite{Gir}---specifically, Taylor jets at torsion points (including the $3$-torsion point $(2\omega+\omega_2)/3$ and its $|\sigma(z_0)|=e^{\pi\sqrt3/9}$), lattice-disk interpolation nodes, Hermite interpolation with the Blaschke factor $r(z-y)/(r^2-\bar yz)$ and lattice-rearrangement lower bound $L_*=\sum\log d_i$, the real Dirichlet box, the scaling $t=mh$ with chart degrees $c\in\{4,3\}$, and interval-verified geometric degree cells---and introduce five refinements:
 \begin{enumerate}
-\item \emph{Field descent to $\Q(\alpha)$:} using a rational $2$-torsion point for $\Gamma(1/4)$ (instead of $4$-torsion) and dividing the vertical coordinate by~$\ii$ on both curves moves all jet columns from $\Q(\ii,\alpha)$ into $\Q(\alpha)$, halving the base-field degree from $2d$ to~$d$ (Section~\ref{sec:local}).
-\item \emph{Direct B\'ezout rank bound:} an intersection count on $E\times\mathbb P^1$ yields $MT>4ab+3b$, sharpening Philippon's Theorem~9~\cite{Phi96} ($96ab$, used in~\cite{Bru,Gir}) by a factor of~$24$ and Philibert's Lemma~6~\cite{Phil} ($12ab+3Ma+9b$) by a factor of~$3$ (Lemma~\ref{lem:rank}).
+\item \emph{Field descent to the parameter field $\Q(\alpha)$:} for an algebraic approximation pair $\alpha=(\alpha_1,\alpha_2)$ to the period chart $\theta$ defined below, using a rational $2$-torsion point for $\Gamma(1/4)$ (instead of $4$-torsion) and dividing the vertical coordinate by~$\ii$ on both curves moves all jet columns from $\Q(\ii,\alpha)$ into $\Q(\alpha)$, halving the base-field degree from $2d$ to~$d$ (Section~\ref{sec:local}).
+\item \emph{Direct B\'ezout rank bound:} an intersection count on $E\times\mathbb P^1$ yields $MT>4ab+3b$, sharpening Philippon's Theorem~9~\cite{Phi96} ($96ab$, used in~\cite{Bru,Gir}) by a factor of~$24$ in the leading term and Philibert's Lemma~6~\cite{Phil} ($12ab+3Ma+9b$) by a factor of~$3$ in the leading term (Lemma~\ref{lem:rank}).
 \item \emph{Self-contained determinant extrapolation:} a short Gram--Schmidt and product-formula argument replaces Philippon's Theorem~1~\cite{Phi97} directly (Lemma~\ref{lem:det}).
 \item \emph{Single-point AM--GM disk interpolation:} bounding the product of all distances at one point on each circle from the exact count, centroid, and second moment of disk nodes avoids factor-by-factor worst-case inflation and grid discretization (Lemma~\ref{lem:hermite}).
 \item \emph{Summed $s=3$ Diaz conversion:} summing Diaz's root inequality~\cite{Dia,Bru} at $s=3$ directly over all positive-weight irreducible factors replaces Laurent--Roy splitting, the coprime resultant branch, and the $2$-dimensional factor grid (Section~\ref{sec:conv}).
@@ -145,9 +155,9 @@ where an empty lcm is~$1$. Indeed, the only series denominators are indices of i
 We use $|\sigma(z)|\le8e^{B|z|^2}$ and $|\sigma(z_s)|>1$ at every node $z_s$.
 For the first bound put $q_0=e^{-\pi v_\Lambda}$. In
 \[
- \sigma(z)=(\omega/\pi)e^{Bz^2}\theta_1(\pi z/\omega)/\theta_1'(0),
+ \sigma(z)=(\omega/\pi)e^{Bz^2}\vartheta_1(\pi z/\omega)/\vartheta_1'(0),
 \]
-the nome of $\theta_1$ has modulus $q_0$. Completing the square in its bilateral series yields a factor $e^{2B(\Im z)^2}$ and a translated Gaussian sum bounded by $2\sum_{n\ge0}q_0^{n^2}\le2/(1-q_0)<3$. The derivative product has modulus at least $2q_0^{1/4}(1-3q_0^2/(1-q_0^2))>1/2$. These two numerical inequalities and $6\omega/\pi<8$ are verified by directed intervals.
+the nome of the Jacobi theta function $\vartheta_1$ has modulus $q_0$. Completing the square in its bilateral series yields a factor $e^{2B(\Im z)^2}$ and a translated Gaussian sum bounded by $2\sum_{n\ge0}q_0^{n^2}\le2/(1-q_0)<3$. The derivative product has modulus at least $2q_0^{1/4}(1-3q_0^2/(1-q_0^2))>1/2$. These two numerical inequalities and $6\omega/\pi<8$ are verified by directed intervals. (In Lean, the stronger bound $|\sigma(z)|\le\omega e^{B|z|^2}$ is proved directly from the canonical Weierstrass product by grouping lattice points into rotation orbits, without invoking $\vartheta_1$.)
 
 Quasi-periodicity gives $|\sigma(z_0+s)/\sigma(z_0)|=\exp(B(|z_0+s|^2-|z_0|^2))$ via $\eta_s=2B\bar s$. For $s=j\omega+n\omega_2$ the difference of squares divided by $\omega^2$ is $j^2+j+n^2$ or $j^2-jn+n^2+j$, both nonnegative on $\Z^2$ (complete the square in~$n$ and check $j=-1,0,1$). At the square half-period the theta product gives
 \[
@@ -196,7 +206,7 @@ since dividing by the distinguished local degree ($1$ or $2$) can only improve t
 \end{proof}
 
 \section{Interpolation on disk nodes}
-Choose odd integers $3\le M\le W_0$ (both odd), and write $r_*=\omega W_0/2$. Take all nodes on the $M$ rows of Section~\ref{sec:local} inside the closed disk of radius~$r_*$. The nearest hexagonal abscissa on a row has modulus at most $\omega/2$, and the ordinate has modulus at most $\sqrt3\,\omega(3M-1)/12$; in the square case the bounds are $\omega/2$ and $\omega(M-1)/2$. Squaring shows that every row meets the disk. Put $R_0=r_*+\omega$ and $R_1=\lambda R_0$ with $\lambda>1$. The verified inequality $\omega>2$ leaves room for every unit circle used above.
+Choose odd integers $3\le M\le W_0$, and write $r_*=\omega W_0/2$. Take all nodes on the $M$ rows of Section~\ref{sec:local} inside the closed disk of radius~$r_*$. The nearest hexagonal abscissa on a row has modulus at most $\omega/2$, and the ordinate has modulus at most $\sqrt3\,\omega(3M-1)/12$; in the square case the bounds are $\omega/2$ and $\omega(M-1)/2$. Squaring shows that every row meets the disk. Put $R_0=r_*+\omega$ and $R_1=\lambda R_0$ with $\lambda>1$. The verified inequality $\omega>2$ leaves room for every unit circle used above.
 
 Let $N$ be the number of nodes, $\mu_1=|\sum z_s|/N$, and $\mu_2=\sum|z_s|^2/N$, summing over the disk nodes. Write $V(R)=R^2+\mu_2+2R\mu_1$. For the first $N-1$ nonzero lengths $d_i$ in $\omega^{-1}\Lambda$ in increasing order with multiplicity, set
 \[
@@ -218,9 +228,9 @@ Inequality~\eqref{eq:interp} holds with $g$ as in~\eqref{eq:gain} and
 \]
 \end{lemma}
 \begin{proof}
-For any $z$ with $|z|=R$, expanding the square gives $\sum_{z_s}|z-z_s|^2\le NV(R)$. Consider the Blaschke product $B_1(z)=\prod_{z_s} R_1(z-z_s)/(R_1^2-\bar z_s z)$. On $|z|=R_0$, the geometric mean of $|z-z_s|$ is at most $\sqrt{V(R_0)}$ by AM--GM. In the denominator, $\log|1-w|\ge-\Re w-|w|^2/(2(1-|w|))$ at $w=\bar z_s z/R_1^2$ (with $|w|\le v_*r_*<1$) averages to at least $-v_*\mu_1-v_*^2\mu_2/(2(1-v_*r_*))$, giving $\log|B_1(z)|\le-g$ at one common point $z$ on $|z|=R_0$.
+For any $z$ with $|z|=R$, expanding the square gives $\sum_{z_s}|z-z_s|^2\le NV(R)$. Consider the Blaschke product $B_1(z)=\prod_{z_s} R_1(z-z_s)/(R_1^2-\bar z_s z)$. On $|z|=R_0$, the geometric mean of $|z-z_s|$ is at most $\sqrt{V(R_0)}$ by AM--GM. In the denominator, $\log|1-w|\ge-\Re w-|w|^2/(2(1-|w|))$ at $w=\bar z_s z/R_1^2$ (with $|w|\le v_*r_*<1$) averages to at least $-v_*\mu_1-v_*^2\mu_2/(2(1-v_*r_*))$, giving $\log|B_1(z)|\le-g$ for every $z$ on $|z|=R_0$.
 
-For a fixed node $w_0$, let $A_{w_0}(z)=\prod_{z_s\ne w_0}(z-z_s)/(w_0-z_s)$. By rearrangement of the $N-1$ distinct nonzero lattice vectors $w_0-z_s$, the denominator has log modulus at least $L_*$. Omitting $|z-w_0|^2$ before applying AM--GM gives $\log|A_{w_0}(z)|\le X(R)-\log(R+r_*)$. On $|\zeta_1|=1$, the $i$th smallest distance $|w_0-z_s|$ ($z_s\ne w_0$) is at least $\omega d_i\ge\omega>2$, so $|\zeta_1/(w_0-z_s)|\le(\omega d_i)^{-1}<(2d_i)^{-1}\le1/2$ and $\sum_{z_s\ne w_0}|w_0-z_s|^{-j}\le\omega^{-j}S_j$ for $j=1,2$. Applying $-\log(1-s)\le s+s^2$ ($0\le s\le1/2$) gives
+For a fixed node $w_0$, let $A_{w_0}(z)=\prod_{z_s\ne w_0}(z-z_s)/(w_0-z_s)$. By rearrangement of the $N-1$ distinct nonzero lattice vectors $w_0-z_s$, the denominator has log modulus at least $L_*$. Omitting $|z-w_0|^2$ before applying AM--GM gives $\log|A_{w_0}(z)|\le X(R)-\log(R+r_*)$. Moreover, the $i$th smallest distance $|w_0-z_s|$ ($z_s\ne w_0$) is at least $\omega d_i\ge\omega>2$, so for $|\zeta_1|=1$ we have $|\zeta_1/(w_0-z_s)|\le(\omega d_i)^{-1}<(2d_i)^{-1}\le1/2$ and $\sum_{z_s\ne w_0}|w_0-z_s|^{-j}\le\omega^{-j}S_j$ for $j=1,2$. Applying $-\log(1-s)\le s+s^2$ ($0\le s\le1/2$) gives
 \[
  \log|A_{w_0}(w_0+\zeta_1)^{-t_0}|\le t_0(S_1/2+S_2/4).
 \]
@@ -242,7 +252,7 @@ For $L_*$ and $S_1,S_2$, we enumerate all nonzero squared lengths $\le64$ of $j^
 because the $i+1$ centered fundamental cells of the origin and first $i$ lattice vectors lie inside the disk of radius $d_i+9/10$ (both half-diagonals are at most $\sqrt3/2<9/10$). For $N-1>n_0$, monotonicity on each forward unit interval gives $\sum_{i=n_0+1}^{N-1}\log d_i\ge\int_{n_0}^{N-1}\log\varphi(s)\,ds$ and $\sum_{i=n_0+1}^{N-1}d_i^{-j}\le\int_{n_0}^{N-1}\varphi(s)^{-j}\,ds$; shorter prefixes use exact sublists. Splitting at $\varphi=8$ yields elementary antiderivatives in $s'=\sqrt{v_\Lambda(s+1)/\pi}-9/10$.
 
 \section{A finite certificate for simultaneous approximation}\label{sec:cells}
-A certificate row records an inclusive degree interval $[l,d]$, odd integers $3\le M\le W_0$, an integer $b\ge M$, rationals $r_L,\lambda>1$ with denominator~$10$, an integer $\tau\ge1$, a separation slope $S$, and the three exact disk counts. Fix $H_0=10^6$. For $H\ge H_0$ set
+A certificate row records an inclusive degree interval $[l,d]$, odd integers $3\le M\le W_0$, an integer $b\ge M$, rationals $r_L,\lambda>1$ with denominator~$10$, an integer $\tau\ge1$, a separation slope $S\ge1$, and the three exact disk counts. Fix $H_0=10^6$. For $H\ge H_0$ set
 \begin{equation}\label{eq:choice}
  t_0=\lceil\tau H\rceil,\qquad
  a=\left\lceil\frac{r_LMt_0}{b+1}\right\rceil,\qquad
@@ -267,7 +277,7 @@ With $D$ the largest covered degree and $K=\max_{[l,d]}\lceil S/l\rceil$, the tw
 with consecutive coverage starting at degree~$1$.
 \end{proposition}
 \begin{proof}
-Suppose $\delta\le e^{-SH}$. The verified interval bounds $1/2<\pi/\omega<2$ and $\pi/(v_\Lambda\omega^2)<2$ imply $\alpha_1\ne0$ and $\|\alpha\|_\infty<4$. Set
+Suppose $\delta\le e^{-SH}$. Since $S\ge1$ and $H\ge10^6$, we have $\delta<1/2$, so the verified interval bounds $1/2<\pi/\omega<2$ and $\pi/(v_\Lambda\omega^2)<2$ imply $\alpha_1\ne0$ and $\|\alpha\|_\infty<4$. Set
 \[
  t_{\min}=\tau H_0,\quad \bar a=\frac{r_LM}{b+1}+\frac1{t_{\min}},\quad
  \bar T=\frac{4\bar ab+3b/t_{\min}}{M}+\frac1{t_{\min}},\quad Q_0=\frac1{r_L-1}.
@@ -326,7 +336,7 @@ Let $Q\in\Z[X]$ be nonconstant, with simple roots and degree $d_0\ge1$. If $\var
 \]
 where $\mathcal M$ denotes Mahler measure.
 \end{lemma}
-This is Diaz's inequality~\cite[Lemma~3]{Dia} in the form given by Bruiltet~\cite[Proposition~6, p.~275]{Bru}.
+This is Diaz's inequality~\cite[Lemma~3]{Dia} in the form given by Bruiltet~\cite[Proposition~6, p.~275]{Bru}. For $s=3$ and small degrees $d_0\in\{1,2\}$, it also follows directly: writing $Q(X)=a_0\prod_{i=1}^{d_0}(X-\gamma_i)$ with $|a_0|\ge1$, the nearest root $\gamma$ satisfies $|\vartheta-\gamma|^{d_0}\le|Q(\vartheta)|\le1$, whence $|\vartheta-\gamma|^6\le|\vartheta-\gamma|^{3d_0}\le|Q(\vartheta)|^3\le|Q(\vartheta)|^32^{3d_0}d_0^{d_0/2}\mathcal M(Q)^{d_0}$.
 
 \begin{proof}[Proof of Theorem~\ref{th:main}]
 Write $\beta=999/1000$, $\eta_0=208/625$, and for the corresponding $D,K$ of Proposition~\ref{prop:sep} set
@@ -361,32 +371,41 @@ Multiplying by $e_j$ and summing, using $\sum e_jd_j\tau_j\le Dt$, yields
 contradicting~\eqref{eq:conversion}. This proves $|p/q-\Gamma_*|>e^{-Jh}$ for all $h\ge10^6$. If $q\ge e^{10^6}$ and $|p/q-\Gamma_*|\le1$, then $|p|<5q$, so $h\le\log(5q)$ and $|p/q-\Gamma_*|>(5q)^{-J}$ (while $|p/q-\Gamma_*|>1>(5q)^{-J}$ otherwise). Since $(5q)^{-J}>q^{-J-\epsilon}$ for every $\epsilon>0$ and sufficiently large~$q$, we conclude $\mu(\Gamma_*)\le J$.
 \end{proof}
 
+\section{A table-free uniform disk law}\label{sec:uniform}
+To obtain Theorem~\ref{th:uniform} without an external degree certificate, replace the 897-row table of Section~\ref{sec:cells} by a single explicit parameter law indexed by the degree $d_0\ge1$: put $t_*=\max(48,\,1+\lfloor\sqrt{d_0-1}\rfloor)$, and set
+\[
+ M=36t_*+1,\qquad W_0=40t_*+1,\qquad b=54M,\qquad \tau=8t_*,\qquad r_L=9/5,\qquad \lambda=4,
+\]
+with separation slope $S=L_0 t_*^3$, where $L_0=15\,200$ (square, degree cap $D=7\cdot10^{10}$) or $L_0=16\,100$ (hexagonal, degree cap $D=4.5\cdot10^{10}$). Tiling the retained lattice nodes with unit-width, height-$v_\Lambda$ rectangles traps the node union between two clipped disks of inner and outer radii $(20\pm O(1/48))t_*$, yielding explicit uniform enclosures on $N/t_*^2$, the centroid $\mu_1/(\omega t_*)$ (sharpened to $\le2v_\Lambda/(3t_*)$ by row pairing), the second moment $\mu_2/(\omega t_*)^2$, and the neighbor sums $L_*,S_1,S_2$ for every $t_*\ge48$. After normalizing by $t_*^2$, both inequalities of~\eqref{eq:cells} reduce to two fixed scalar sign checks per lattice (contraction margins $>15.87$ and $>5.51$, separation margins $>78.64$ and $>99.99$), all proved by rational interval arithmetic inside Lean's kernel. Keeping the same $\beta=999/1000$ and $\eta_0=208/625$ as in Section~\ref{sec:conv} and setting $t_{\max}=1+\lfloor\sqrt{D-1}\rfloor$, $K=L_0\max(48^3,t_{\max}+7)$, $U=K+\lceil(10K+100)/H_0\rceil$ (a slightly looser integer rounding than Section~\ref{sec:conv}'s~$20$ that still satisfies~\eqref{eq:conversion}), and $J^{\mathrm{uni}}=UD+cKm+1$ yields:
+\[
+{\small\setlength{\arraycolsep}{4pt}
+\begin{array}{lrrrrr}
+ &D&K&U&m&J^{\mathrm{uni}}\\ \hline
+ \text{square}&70\,000\,000\,000&4\,021\,661\,600&4\,021\,701\,817&39\,049\,149\,593&\Jquni\\
+ \text{hexagonal}&45\,000\,000\,000&3\,415\,454\,000&3\,415\,488\,155&32\,496\,560\,409&\Jtuni
+\end{array}}
+\]
+Applying Section~\ref{sec:conv} with these parameters proves Theorem~\ref{th:uniform}. The geometric enclosures above are only sketched here; complete proofs are documented in \texttt{uniform-disk/README.md} and formally verified in \texttt{lean/GammaUniform*.lean}.
+
 \paragraph{Reproduction and certificate.}
-The written proof reduces Theorem~\ref{th:main} to~\eqref{eq:cells}, \eqref{eq:conversion}, and the elementary period comparisons above. The standalone release package (MIT License, SageMath~10.9 and a C++17 compiler) contains \texttt{disk-certificate.json} (where the JSON key \texttt{mu} stores the integer exponent~$J$), the horizontal-row generator, and the independent vertical-column verifier. The SHA-256 digest of \texttt{disk-certificate.json} is
+The written proof reduces Theorem~\ref{th:main} to~\eqref{eq:cells}, \eqref{eq:conversion}, and the elementary period comparisons above. The repository (\href{https://github.com/prajaybasu/gamma-measure}{\texttt{github.com/prajaybasu/gamma-measure}}, MIT License with Apache-2.0 upstream attributions in \texttt{NOTICE}; SageMath~10.9 and a C++17 compiler) contains \texttt{release/\allowbreak disk-certificate.json} (identical byte-for-byte to \texttt{lean/\allowbreak disk-certificate.json}, where the JSON key \texttt{mu} stores the integer exponent~$J$), the horizontal-row generator, and the independent vertical-column verifier. The SHA-256 digest of \texttt{disk-certificate.json} is
 \begin{verbatim}
 a09fdaa46d6d93ce300f96c44924af0608b8646babc694c52c9810ac490dbde8
 \end{verbatim}
-\noindent From the release directory, run:
+\noindent From the \texttt{release/} directory, run:
 \begin{verbatim}
-DOT_SAGE=$(mktemp -d) sage -python verify_disk.py
-DOT_SAGE=$(mktemp -d) sage -python check_disk.py
+PYTHONDONTWRITEBYTECODE=1 DOT_SAGE=$(mktemp -d) sage -python verify_disk.py
+PYTHONDONTWRITEBYTECODE=1 DOT_SAGE=$(mktemp -d) sage -python check_disk.py
 \end{verbatim}
 The verifier checks all $897$ degree cells in 224-bit directed MPFI intervals, recomputes every disk count and moment by vertical columns, verifies $|\sigma(z_0)|>1$, prints $D,K,U,m,J$, and confirms that $m-1$ fails $\eta_0Dm>J$. The companion check compares both lattice scans against direct enumeration on $62$ disks (including $M=1341, W_0=1877$), checks the product inequalities, and rejects six altered certificates.
 
 \paragraph{Formal verification.}
-In the Lean~4 namespace \texttt{GammaMeasure}, the theorems
-\texttt{quarter\_\allowbreak release\_\allowbreak effective} and \texttt{third\_\allowbreak release\_\allowbreak effective}
-give the strict inequalities of Theorem~\ref{th:main} for $h\ge 10^6$.
-The companion theorems \texttt{quarter\_\allowbreak release\_\allowbreak exponent} and
-\texttt{third\_\allowbreak release\_\allowbreak exponent} prove that for every $\varepsilon>0$ there
-exists $Q$ such that $|\Gamma_*-p/q|>q^{-(J+\varepsilon)}$ for every
-reduced fraction with $q\ge Q$. The proofs take four explicit inputs:
-\texttt{DiskThetaInput} for the chart's sigma--theta and Jacobi product
-formulas, \texttt{PrimeEstimate} for the
-Rosser--Schoenfeld inequality, \texttt{DiazAt} for the application of
-Lemma~\ref{lem:diaz}, and \texttt{DiskCell.Replay} for each specified cell.
-Lean reads the integer rows from the certificate. The 224-bit verifier
-checks the numerical premises for those rows outside Lean.
+The Lean~4 formalization (Lean and Mathlib~\texttt{v4.37.0-rc1}, pinned at the repository root) covers both theorems for logarithmic height $h\ge10^6$:
+\begin{enumerate}
+\item \emph{Zero-hypothesis, table-free proof of Theorem~\ref{th:uniform}:} The headline theorem \texttt{GammaMeasure.\allowbreak main} in \texttt{Challenge.lean} and \texttt{Solution.lean} (identical to \texttt{GammaExponent.\allowbreak main}) has no mathematical hypotheses and is stated directly in Mathlib vocabulary. For each of $\Gamma(1/4)$ and $\Gamma(1/3)$, it proves three clauses: the eventual $q^{-\nu}$ lower bound for every $\nu>J^{\mathrm{uni}}$ and all integer fractions $p/q$, the corresponding explicit supremum bound over infinitely many rational approximants (which is non-vacuous because the first clause bounds the set), and the effective bound $|\Gamma_*-p/q|>e^{-J^{\mathrm{uni}}h}$ for every $p,q\in\Z$ with $q>0$ and $h\ge10^6$. Companion theorems \texttt{quarter\_not\_\allowbreak liouvilleWith} and \texttt{third\_not\_\allowbreak liouvilleWith} in \texttt{GammaMeasure.\allowbreak UniformLaw} also express the exponent bounds via Mathlib's \texttt{LiouvilleWith} predicate. All classical inputs---the CM period normalizations, the canonical sigma bound via rotation orbits, Diaz's three-root inequality from the integer resultant, and the Rosser--Schoenfeld prime bound---as well as all disk margins up to the caps $7\cdot10^{10}$ and $4.5\cdot10^{10}$ are proved inside Lean.
+\item \emph{Conditional Lean release proof of Theorem~\ref{th:main}:} In \texttt{lean/GammaReleaseEndpoint.lean}, the theorems \texttt{quarter\_\allowbreak release\_\allowbreak effective}, \texttt{third\_\allowbreak release\_\allowbreak effective}, and their \texttt{release\_\allowbreak exponent} companions prove the sharper exponents $J_{1/4}$ and $J_{1/3}$ conditional only on \texttt{DiskCell.Replay} for the $897$ cells (defined in \texttt{lean/\allowbreak GammaReplayGeometry.lean} to package each cell's node count, two integer moments, and two strict margins~\eqref{eq:cells}, which are verified externally in 224-bit MPFI arithmetic). All classical inputs are discharged inside Lean for these release endpoints as well.
+\end{enumerate}
+No project declaration depends on any axiom beyond \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; \texttt{lake comparator} verifies \texttt{GammaMeasure.main} under Lean's kernel, \texttt{nanoda}, and \texttt{con-ron}.
 
 \paragraph{AI Assistance.}
 This work was developed with substantial assistance from large language models,
@@ -396,7 +415,7 @@ implement the numerical checks in SageMath and C++, formalize the deductions in 
 the manuscript.
 
 {\small\raggedright
-\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}
 \bibitem{Bru} S.~Bruiltet, \emph{D'une mesure d'approximation simultan\'ee \`a une mesure d'irrationalit\'e: le cas de $\Gamma(1/4)$ et $\Gamma(1/3)$}, Acta Arith.\ \textbf{104} (2002), 243--281.
 \bibitem{Chu} G.~V.~Chudnovsky, \emph{Contributions to the Theory of Transcendental Numbers}, Math.\ Surveys Monogr.~\textbf{19}, Amer.\ Math.\ Soc., 1984.
 \bibitem{Dia} G.~Diaz, \emph{Une nouvelle propri\'et\'e d'approximation diophantienne}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ I \textbf{324} (1997), 969--972.

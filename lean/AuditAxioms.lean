@@ -1,6 +1,25 @@
 module
 
 import all GammaMeasure
+import all GammaUniformDisk
+import all GammaChartSeparation
+import all GammaDiskShape
+import all GammaUniformDeduction
+import all GammaExponent
+import all GammaSigmaOrbit
+import all GammaDiazRoots
+import all GammaDiazVandermonde
+import all GammaIrrationalityExponent
+import all GammaUniformTransport
+import all GammaUniformBudget
+import all GammaUniformSlacks
+import all GammaScalarArithmetic
+import all GammaUniformGeometry
+import all GammaUniformArea
+import all GammaUniformChord
+import all GammaUniformTiles
+import all GammaUniformTails
+import all GammaUniformLaw
 import all GammaNodeError
 import all GammaLatticePacking
 import all GammaNeighborSums
@@ -337,7 +356,15 @@ run_cmd do
           `GammaAnalyticVector, `GammaChartMatrix, `GammaLatticePacking, `GammaDiskDifferences,
           `GammaDiskOrder, `GammaTailIntegral, `GammaNeighborSums, `GammaDiskCells,
           `GammaPhysicalDeterminant, `GammaEntryBudgets, `GammaCellSeparation,
-          `GammaReplayGeometry, `GammaChartScalars, `GammaReleaseEndpoint] do
+          `GammaReplayGeometry, `GammaChartScalars, `GammaReleaseEndpoint,
+          `GammaUniformDisk, `GammaUniformLaw, `GammaUniformTails, `GammaUniformTiles,
+          `GammaUniformChord, `GammaUniformArea, `GammaUniformGeometry,
+          `GammaDiskShape, `GammaChartSeparation, `GammaScalarArithmetic,
+          `GammaUniformSlacks, `GammaUniformBudget,
+          `GammaUniformTransport, `GammaUniformDeduction,
+          `GammaExponentStatement, `GammaExponent, `GammaUniformPrime,
+          `GammaSigmaOrbit, `GammaDiazRoots,
+          `GammaDiazVandermonde, `GammaIrrationalityExponent, `RS12] do
     let mut count : Nat := 0
     for (name, _) in env.constants.toList do
       let some idx := env.getModuleIdxFor? name | continue
@@ -360,3 +387,30 @@ run_cmd do
 #print axioms GammaMeasure.third_release_exponent
 #print axioms GammaMeasure.quarter_release_effective
 #print axioms GammaMeasure.third_release_effective
+
+#print axioms GammaMeasure.UniformLaw.clipped_node_energy_upper
+#print axioms GammaMeasure.UniformLaw.scaled_geometry
+#print axioms GammaMeasure.UniformLaw.physical_moments
+#print axioms GammaMeasure.UniformLaw.quarter_exponent
+#print axioms GammaMeasure.UniformLaw.third_exponent
+
+#print axioms GammaMeasure.UniformLaw.square_scalar_contraction
+#print axioms GammaMeasure.UniformLaw.square_scalar_separation
+#print axioms GammaMeasure.UniformLaw.hex_scalar_contraction
+#print axioms GammaMeasure.UniformLaw.hex_scalar_separation
+#print axioms GammaMeasure.UniformLaw.uniform_budgets
+#print axioms GammaMeasure.UniformLaw.quarter_effective_analytic
+#print axioms GammaMeasure.UniformLaw.third_effective_analytic
+#print axioms GammaMeasure.UniformLaw.quarter_exponent_analytic
+#print axioms GammaMeasure.UniformLaw.third_exponent_analytic
+
+#print axioms GammaMeasure.irrationalityExponent_eq_iSup_liouvilleWith
+#print axioms GammaMeasure.UniformLaw.quarter_not_liouvilleWith
+#print axioms GammaMeasure.UniformLaw.third_not_liouvilleWith
+
+#print axioms GammaMeasure.chart_sigma_global
+#print axioms GammaMeasure.diazAt_all
+#print axioms GammaMeasure.UniformLaw.quarter_irrationalityExponent_le
+#print axioms GammaMeasure.UniformLaw.third_irrationalityExponent_le
+
+#print axioms GammaExponent.main

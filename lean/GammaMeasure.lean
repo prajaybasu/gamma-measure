@@ -254,7 +254,7 @@ theorem column_denominator {b t : ℕ} (n d : Fin b → ℕ) (hn : ∑ i, n i �
   simp only [prod_mul_distrib, prod_const, card_univ, Fintype.card_fin]
   exact Nat.mul_dvd_mul_left _ (integration_denominator n hn)
 
-/-- Summation of the finite-height separation costs before the Díaz bound. -/
+/-- Summation of the finite-height separation costs before the Diaz bound. -/
 theorem separation_cost {ι : Type*} (I : Finset ι) (e d τ : ι → ℝ)
     (D m K U c h : ℝ) (hK : 0 ≤ K) (hc : 0 ≤ c) (hh : 0 ≤ h)
     (degree : ∑ i ∈ I, e i * d i ≤ D) (height : ∑ i ∈ I, e i * τ i ≤ m * h)
@@ -391,7 +391,7 @@ theorem dirichlet_box (D H : ℕ) (hD : 0 < D) (hH : 0 < H) (x : ℝ)
     exact le_rfl
 
 /-- The full summation contradiction on the retained primitive factors.
-The local inputs are distances to the Díaz-selected roots, values of the
+The local inputs are distances to the Diaz-selected roots, values of the
 individual factors, and their Mahler budgets. -/
 theorem separated_factors_impossible {ι : Type*} (I : Finset ι)
     (e : ι → ℝ) (deg : ι → ℕ) (τ value dist : ι → ℝ)
@@ -666,7 +666,7 @@ theorem small_irreducible (D : ℕ) (hD : 0 < D) (x t β A B : ℝ)
   change -β*D*t ≤ -(A*P.natDegree+B*τ P)
   linarith [mul_le_mul_of_nonneg_left hd' hA,mul_le_mul_of_nonneg_left mass hB]
 
-/-- The summed Díaz conversion as a statement about an actual algebraic
+/-- The summed Diaz conversion as a statement about an actual algebraic
 root. Only the classical s=3 root inequality enters the construction of
 the root; all other premises are scalar margins of the certificate. -/
 theorem conversion_root (D : ℕ) (x m h β η U K c : ℝ)

@@ -4,8 +4,8 @@ public import GammaTorsionValues
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import Mathlib.Analysis.Real.Pi.Bounds
 
-/-! The two scalar endpoints. The simultaneous-separation premise is explicit;
-all four final numerical conversion inequalities are discharged inside Lean. -/
+/-! The two scalar endpoints and final numerical conversion inequalities
+discharged inside Lean. -/
 @[expose] public noncomputable section
 open Real Polynomial
 namespace GammaMeasure
@@ -75,7 +75,7 @@ theorem third_chart :
   unfold thirdXi CM.omegaRho
   constructor <;> field_simp [hg,Real.pi_ne_zero] <;> grind
 
-/-- Díaz's root inequality, specialized to s=3 and real input. -/
+/-- Diaz's root inequality, specialized to s=3 and real input. -/
 def DiazAt (x : ℝ) : Prop :=
   ∀ Q : Polynomial ℤ, Irreducible Q → 0 < Q.natDegree →
       |Q.eval₂ (Int.castRingHom ℝ) x| ≤ 1 → ∃ z : ℂ, Q.eval₂ (Int.castRingHom ℂ) z = 0 ∧

@@ -97,10 +97,12 @@ def PeriodPairSeparation (D : ℕ) (square : Bool) (x y K : ℝ) : Prop :=
     exp (-(K*d*H)) ≤ max ‖((α 0: F):ℂ) - chartPair square (x:ℂ) (y:ℂ) 0‖
       ‖((α 1:F):ℂ) - chartPair square (x:ℂ) (y:ℂ) 1‖
 
-theorem separation_from_period_pair (D : ℕ) (square : Bool) (x y m K : ℝ) (hK : 0 ≤ K)
+theorem separation_from_period_pair_all (D : ℕ) (square : Bool) (x y m K : ℝ) (hK : 0 ≤ K)
     (compare : RootHeightComparison) (separate : PeriodPairSeparation D square x y K) :
-    RationalRootSeparation D square x y m K (chartDegree square) := by
-  intro a q hred hq hH Q z hQ hd hD hM hz
+    ∀ (a : ℤ) (q : ℕ), 0 < q → 1000000 ≤ rationalLogHeight a q →
+      RootSeparation D square x y ((a : ℝ) / q) m (rationalLogHeight a q) K
+        (chartDegree square) := by
+  intro a q hq hH Q z hQ hd hD hM hz
   obtain ⟨F,nf,u,hu,dim,mass⟩ := compare Q z hQ hd hz
   let α := chartPair square u ((a:F)/q)
   let h := rationalLogHeight a q
@@ -120,5 +122,10 @@ theorem separation_from_period_pair (D : ℕ) (square : Bool) (x y m K : ℝ) (h
   apply cmp.trans
   convert hp using 1
   cases square <;> simp [chartDistance,chartPair,α,hu] <;> norm_cast
+
+theorem separation_from_period_pair (D : ℕ) (square : Bool) (x y m K : ℝ) (hK : 0 ≤ K)
+    (compare : RootHeightComparison) (separate : PeriodPairSeparation D square x y K) :
+    RationalRootSeparation D square x y m K (chartDegree square) :=
+  fun a q _ ↦ separation_from_period_pair_all D square x y m K hK compare separate a q
 
 end GammaMeasure
