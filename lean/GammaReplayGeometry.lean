@@ -1,6 +1,6 @@
 module
 public import GammaCellSeparation
-import all GammaDiskCells
+import all GammaDiskShape
 
 /-! Identification of the interval verifier's numerical disk geometry with
 the moments and Weil functions in the separation theorem. -/
@@ -84,29 +84,6 @@ def numericHermite (c : DiskCell) (hex : Bool) :=
       hex) +
     certificateNeighborSum .reciprocal hex n/2 + certificateNeighborSum .reciprocalSquare hex n/4 +
     log (2*(c.nodes:ℝ)*c.x^2)/c.x
-
-/-- Positive jet scale and the row shape already imply the two size tests. -/
-theorem size_bounds_of_valid (c : DiskCell) (valid : c.valid = true) :
-    8 < (c.A * c.x + 1) * (c.verticalDegree + 1) ∧ 10 < c.x := by
-  have hs : 0 < c.jetScale ∧ 0 < c.rankTenths ∧ 0 < c.rows ∧ 3 ≤ c.verticalDegree := by
-    simp [DiskCell.valid] at valid
-    omega
-  obtain ⟨hs, hr, hm, hb⟩ := hs
-  have scale : (1 : ℝ) ≤ c.jetScale := by exact_mod_cast hs
-  have order : 10 < c.x := by unfold x; linarith
-  have hx : c.x ≠ 0 := by linarith
-  have hb' : (3 : ℝ) ≤ c.verticalDegree := by exact_mod_cast hb
-  have denom : (c.verticalDegree : ℝ) + 1 ≠ 0 := by positivity
-  have pos : 0 < c.rankRatio * c.rows * c.x := by
-    unfold rankRatio
-    exact mul_pos (mul_pos (div_pos (Nat.cast_pos.mpr hr) (by norm_num))
-      (Nat.cast_pos.mpr hm)) (by linarith)
-  have identity : (c.A * c.x + 1) * (c.verticalDegree + 1) =
-      c.rankRatio * c.rows * c.x + 2 * (c.verticalDegree + 1) := by
-    unfold A
-    field_simp
-    ring
-  exact ⟨identity ▸ (by linarith), order⟩
 
 /-- Quantities independently evaluated by verify_disk.py. The three integer
 equalities are checked by the vertical scan. Both strict inequalities use

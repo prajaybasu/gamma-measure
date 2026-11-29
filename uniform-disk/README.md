@@ -1,13 +1,13 @@
 # A degree law for the clipped interpolation disk
 
-For degree $d\ge1$, put $t=\max(48,1+\lfloor\sqrt{d-1}\rfloor)$. Both period lattices use $M=36t+1$ rows, diameter $W=40t+1$, vertical degree $54M$, jet scale $8t$, rank ratio $9/5$, and outer radius four times the inner radius. The proposed slope is $L t^3$.
+For degree $d\ge1$, put $t=\max(48,1+\lfloor\sqrt{d-1}\rfloor)$. Both period lattices use $M=36t+1$ rows, diameter $W=40t+1$, vertical degree $54M$, jet scale $8t$, rank ratio $9/5$, and outer radius four times the inner radius. The slope is $L t^3$.
 
-| Argument | Degree cap | L | Conditional exponent |
+| Argument | Degree cap | L | Irrationality exponent bound |
 | --- | ---: | ---: | ---: |
 | 1/4 | 70,000,000,000 | 15,200 | 909,688,988,913,294,915,201 |
 | 1/3 | 45,000,000,000 | 16,100 | 486,668,488,680,482,058,001 |
 
-The exponents require two analytic inequalities in every degree. Their exact statements are the fields of `UniformLaw.Budgets`. The code here checks two closed numerical envelopes, once per lattice. The argument relating the actual sums to those envelopes is set out below. Lean proves the clipped-integral bounds for the actual node count and physical moments. What remains is the algebraic comparison with the full determinant and separation budgets and the certification of the fixed scalar margins inside Lean.
+Both exponents hold from logarithmic height $10^6$. The theorem `UniformLaw.uniform_budgets` proves the two inequalities for the actual nodes at every degree up to the indicated cap. The effective and asymptotic endpoints in [GammaUniformDeduction.lean](../lean/GammaUniformDeduction.lean) take three mathematical inputs: the theta identities for the chart, the Rosser–Schoenfeld prime estimate, and Díaz’s root estimate at the corresponding period parameter. All numerical comparisons for these bounds are proved in Lean.
 
 ## Which disk is counted?
 
@@ -32,7 +32,7 @@ The Lean proof in `GammaUniformArea` sums the area of closed rectangles for the 
 
 ## Neighbour sums and normalized margins
 
-Put $n=N-1$ and $c=\pi/v$. In period units the proposed bounds on the logarithmic, reciprocal and reciprocal-square sums in `certificateNeighborSum` are
+Put $n=N-1$ and $c=\pi/v$. In period units the bounds on the logarithmic, reciprocal and reciprocal-square sums in `certificateNeighborSum` are
 $$
  L(n)\ge(n/2)\log(n/c)+n(\log(0.9)-1/2)-900,\quad
  S_1(n)\le n/8+400,\quad S_2(n)\le n/64+400.
@@ -43,13 +43,21 @@ In the code all radii in `V`, `X` and `sigma` are measured in units of the perio
 
 For the determinant terms take $x=8tH_0$, $H_0=10^6$. Bound the positive logarithms at the largest $t$ and their reciprocal denominators at the smallest. The variable `a` bounds the horizontal degree rate, `z` bounds the differentiated degree rate, and `q` is the exact rank loss. The cost bound uses $d/t^2\le1$ and includes the reserve $\log(3)/(xt^2)$. The growth and common-error bounds use the enlarged sigma radius $r+e/2$ since $\omega\ge2$. The two printed slacks compare normalized gain against cost plus growth, and slope against cost plus interpolation error. These sign computations use 224-bit outward-rounded intervals. They do not read any degree rows.
 
-## Reproduction and scope
+## Kernel verification
 
-From the repository root run
+Lean proves the following strict lower bounds for the two fixed envelopes. The sine estimates use a Taylor remainder on a small interval and the triple-angle identity. Rational sine comparisons enclose the four inverse sines on their monotonicity interval. For each logarithm the proof removes a power of two and bounds the remaining odd power series and its tail. All final interval comparisons reduce in the kernel. [Rational enclosures](../lean/GammaScalarArithmetic.lean) · [Fixed margins](../lean/GammaUniformSlacks.lean)
+
+| Lattice | Contraction margin | Separation margin |
+| --- | ---: | ---: |
+| Square | $>15.87$ | $>78.64$ |
+| Hexagonal | $>5.51$ | $>99.99$ |
+
+For the all-degree deduction, lengths are divided by the period times the scale and counts by the scale squared. The clipped-integral proof bounds the scaled count, centroid and second moment for the actual nodes. These bounds give a single interval for each input on each lattice. The identity in `cardinal_scale` cancels the scale-dependent logarithm against the neighbour sum. Evaluating the two normalized inequalities on the full intervals gives strict positivity throughout. The theorem `uniform_budgets` transfers these signs back to the determinant and separation inequalities used for the Gamma bounds. [Normalized parameter ranges](../lean/GammaUniformBudget.lean) · [Change of scale](../lean/GammaUniformTransport.lean) · [Deduction](../lean/GammaUniformDeduction.lean)
+
+From the repository root, build the two effective and two asymptotic endpoints with
 
 ```sh
-(cd lean && lake build)
-DOT_SAGE=$(mktemp -d) sage -python uniform-disk/verify_constants.py
+(cd lean && lake build GammaUniformDeduction)
 ```
 
-Lean checks the area and second-moment comparisons for the discrete nodes, the centroid and support estimates, the interpolation gain bound, all three neighbour-sum inequalities (the logarithmic one for $n\ge400$), and the conditional degree-law deduction. The endpoint premises are the classical theta identities, the Rosser–Schoenfeld prime estimate, the stated Díaz root inequality, and both fields of `UniformLaw.Budgets`. The geometric theorems take none of these four inputs. The Sage command checks fixed scalar inequalities and integer conversions. A kernel-checked bound on the Gamma values still requires the link from the discrete budgets to the scalar envelopes and kernel proofs of their signs, alongside the named classical inputs. The existing release certificate uses a different, sharper choice of parameters.
+This target imports no degree table and requires no external numerical replay. The full `lake build` also checks the sharper tabulated branch and runs the project axiom audit. The original independent 224-bit comparison of the fixed envelopes is available with `DOT_SAGE=$(mktemp -d) sage -python uniform-disk/verify_constants.py`.

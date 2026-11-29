@@ -1,12 +1,11 @@
 module
 public import GammaUniformDisk
-public import GammaReleaseEndpoint
-import all GammaDiskCells
-import all GammaDegreeCoverage
+public import GammaChartSeparation
+import all GammaDiskShape
 public import Mathlib.Data.Nat.Sqrt
 
-/-! A single disk shape as a function of the degree. The two analytic margin
-inequalities are hypotheses of the effective estimates in this file. -/
+/-! A single disk shape as a function of the degree. The effective estimates take two
+margin inequalities, discharged in GammaUniformDeduction for both lattices. -/
 @[expose] public noncomputable section
 open Real Finset
 namespace GammaMeasure.UniformLaw
@@ -100,7 +99,7 @@ theorem valid (hex : Bool) (d : ℕ) (hd : 1 ≤ d) (cap : d ≤ degreeCap hex) 
   all_goals try apply decide_eq_true
   all_goals first | exact hs | omega
 
-/-- The two unresolved inequalities, stated for the actual node set in each degree. -/
+/-- The two inequalities for the actual nodes, uniformly over the allowed degrees. -/
 structure Budgets (hex : Bool) : Prop where
   contraction : ∀ d, 1 ≤ d → d ≤ degreeCap hex →
     let c := cell hex d

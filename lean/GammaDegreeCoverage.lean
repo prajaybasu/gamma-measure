@@ -1,5 +1,5 @@
 module
-public import GammaRootHeight
+public import GammaDiskShape
 public meta import Lean
 
 /-! The degree intervals and their slopes are read from the release certificate.
@@ -54,13 +54,6 @@ theorem quarter_degree_cover : coversDegrees 51798194527 3269750364 1 quarterDeg
 set_option maxRecDepth 10000 in
 theorem third_degree_cover : coversDegrees 30285331547 2547390562 1 thirdDegreeRows=true := by
   decide
-
-/-- The conclusion needed separately for a single disk-interpolation row. -/
-def DiskRowSeparation (row : ℕ × ℕ × ℕ) (square : Bool) (x y : ℝ) : Prop :=
-  ∀ (F : IntermediateField ℚ ℂ) [NumberField F] (α : Fin 2 → F) (H : ℝ),
-    Module.finrank ℚ F ≤ row.2.1 → 1000000 ≤ H → absAffLogHeight α ≤ H →
-    Real.exp (-(row.2.2:ℝ)*H) ≤ max ‖((α 0:F):ℂ)-chartPair square (x:ℂ) (y:ℂ) 0‖
-      ‖((α 1:F):ℂ)-chartPair square (x:ℂ) (y:ℂ) 1‖
 
 theorem period_pair_from_rows {D K : ℕ} (rows : List (ℕ × ℕ × ℕ)) (sq : Bool) (x y : ℝ)
     (cov : coversDegrees D K 1 rows = true)

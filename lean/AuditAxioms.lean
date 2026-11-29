@@ -2,6 +2,13 @@ module
 
 import all GammaMeasure
 import all GammaUniformDisk
+import all GammaChartSeparation
+import all GammaDiskShape
+import all GammaUniformDeduction
+import all GammaUniformTransport
+import all GammaUniformBudget
+import all GammaUniformSlacks
+import all GammaScalarArithmetic
 import all GammaUniformGeometry
 import all GammaUniformArea
 import all GammaUniformChord
@@ -346,7 +353,10 @@ run_cmd do
           `GammaPhysicalDeterminant, `GammaEntryBudgets, `GammaCellSeparation,
           `GammaReplayGeometry, `GammaChartScalars, `GammaReleaseEndpoint,
           `GammaUniformDisk, `GammaUniformLaw, `GammaUniformTails, `GammaUniformTiles,
-          `GammaUniformChord, `GammaUniformArea, `GammaUniformGeometry] do
+          `GammaUniformChord, `GammaUniformArea, `GammaUniformGeometry,
+          `GammaDiskShape, `GammaChartSeparation, `GammaScalarArithmetic,
+          `GammaUniformSlacks, `GammaUniformBudget,
+          `GammaUniformTransport, `GammaUniformDeduction] do
     let mut count : Nat := 0
     for (name, _) in env.constants.toList do
       let some idx := env.getModuleIdxFor? name | continue
@@ -375,3 +385,13 @@ run_cmd do
 #print axioms GammaMeasure.UniformLaw.physical_moments
 #print axioms GammaMeasure.UniformLaw.quarter_exponent
 #print axioms GammaMeasure.UniformLaw.third_exponent
+
+#print axioms GammaMeasure.UniformLaw.square_scalar_contraction
+#print axioms GammaMeasure.UniformLaw.square_scalar_separation
+#print axioms GammaMeasure.UniformLaw.hex_scalar_contraction
+#print axioms GammaMeasure.UniformLaw.hex_scalar_separation
+#print axioms GammaMeasure.UniformLaw.uniform_budgets
+#print axioms GammaMeasure.UniformLaw.quarter_effective_analytic
+#print axioms GammaMeasure.UniformLaw.third_effective_analytic
+#print axioms GammaMeasure.UniformLaw.quarter_exponent_analytic
+#print axioms GammaMeasure.UniformLaw.third_exponent_analytic

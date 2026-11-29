@@ -232,3 +232,24 @@ name = "GammaUniformArea"
 
 [[lean_lib]]
 name = "GammaUniformGeometry"
+
+[[lean_lib]]
+name = "GammaScalarArithmetic"
+
+[[lean_lib]]
+name = "GammaUniformSlacks"
+
+[[lean_lib]]
+name = "GammaUniformBudget"
+
+[[lean_lib]]
+name = "GammaUniformTransport"
+
+[[lean_lib]]
+name = "GammaUniformDeduction"
+
+[[lean_lib]]
+name = "GammaDiskShape"
+
+[[lean_lib]]
+name = "GammaChartSeparation"

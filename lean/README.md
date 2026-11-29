@@ -2,6 +2,12 @@
 
 Run `lake build` here. The default targets compile the proofs and run the transitive axiom audit. Run `lake env lean AuditAxioms.lean` to print the individual results again. The toolchain and Mathlib revisions are pinned in this directory. The only allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. See [the exact theorem inventory](AuditAxioms.lean) and [statements and proofs](GammaMeasure.lean).
 
+## Table-free Gamma bounds
+
+`lake build GammaUniformDeduction` proves the effective estimates at logarithmic height $h\ge 10^6$ and their irrationality-exponent consequences. In the namespace `GammaMeasure.UniformLaw`, the four endpoints are `quarter_effective_analytic`, `third_effective_analytic`, `quarter_exponent_analytic` and `third_exponent_analytic`. The exponents are 909688988913294915201 and 486668488680482058001. Their inputs are `DiskThetaInput` on the corresponding lattice, `PrimeEstimate` and `DiazAt` on the corresponding period parameter. The analytic target contains no degree-cell JSON or numerical replay. [Proof of the uniform degree bounds](GammaUniformDeduction.lean) · [Geometry and constants](../uniform-disk/README.md)
+
+## Sharper tabulated bounds
+
 | Manuscript step | What is checked |
 |---|---|
 | Lemma 2 | The repeated-factor bidegree budget and the many-row Vandermonde argument. The latter works over truncated formal power series with nilpotents. [GammaLocalContact.lean](GammaLocalContact.lean) adds the simultaneous germ orders in the Sylvester determinant. [GammaEllipticContact.lean](GammaEllipticContact.lean) bounds this determinant by the degree of its elliptic norm. Together they give the per-factor bound 4ab + 2b + min(M,b). |
