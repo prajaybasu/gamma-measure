@@ -29,7 +29,7 @@ For every integer fraction $p/q$ ($q>0$) of natural logarithmic height $h=\log\m
 \par\noindent\textit{Keywords:} Irrationality measure, Gamma function, elliptic periods, Hermite interpolation, Lean~4 formalization.
 
 \section{The bounds}
-For integers $p,q$ with $q>0$, put $h(p/q)=\log\max(|p|,q)$. All logarithms are natural. Note that $h(p/q)\ge10^6$ corresponds to $\max(|p|,q)\ge e^{10^6}\approx10^{434\,294}$. Because the proof below does not require $\gcd(p,q)=1$, replacing $p/q$ by $(kp)/(kq)$ with suitable $k\ge1$ also yields $|\Gamma_*-r|>\exp(-J\max(h(r),10^6))$ for every rational number $r$.
+For a rational number $r=p/q$ written in lowest terms ($q>0$), put $h(r)=\log\max(|p|,q)$. All logarithms are natural. Note that $h\ge10^6$ corresponds to $\max(|p|,q)\ge e^{10^6}\approx10^{434\,294}$. Because the proof in Section~\ref{sec:conv} only uses $\log\max(|p|,q)\le h$ and $h\ge10^6$, it gives $|\Gamma_*-r|>\exp(-J\max(h(r),10^6))$ for every rational~$r$ (directly rescaling $p/q$ by $k=\lceil e^{10^6}/\max(|p|,q)\rceil$ in Theorem~\ref{th:main} already yields the same bound with $\max(h(r),10^6)+\log 2$).
 \begin{theorem}\label{th:main}
 Put $J_{1/4}=\Jq$ and $J_{1/3}=\Jt$.
 If $p,q\in\Z$, $q>0$, and $h=\log\max(|p|,q)\ge10^6$, then
@@ -46,8 +46,9 @@ In particular, for every $p/q$ with $q\ge e^{10^6}$ one has $|\Gamma(1/4)-p/q|>(
 
 \begin{theorem}[Table-free uniform disk law]\label{th:uniform}
 Put $J_{1/4}^{\mathrm{uni}}=\Jquni$ and $J_{1/3}^{\mathrm{uni}}=\Jtuni$.
-Using a single closed-form disk law across all degrees up to $D_{1/4}=7\cdot10^{10}$ and $D_{1/3}=4.5\cdot10^{10}$ (Section~\ref{sec:uniform}), the same conclusions as Theorem~\ref{th:main} hold with $J_{1/4}^{\mathrm{uni}}$ and $J_{1/3}^{\mathrm{uni}}$ in place of $J_{1/4}$ and $J_{1/3}$, without any degree table or external interval verifier.
+The conclusions of Theorem~\ref{th:main} hold with $J_{1/4}^{\mathrm{uni}}$ and $J_{1/3}^{\mathrm{uni}}$ in place of $J_{1/4}$ and $J_{1/3}$.
 \end{theorem}
+\noindent Theorem~\ref{th:uniform} is proved in Section~\ref{sec:uniform} from a single closed-form disk law across all degrees up to $D_{1/4}=7\cdot10^{10}$ and $D_{1/3}=4.5\cdot10^{10}$, with no degree table or external interval verifier.
 
 The first explicit bounds, $\mu(\Gamma(1/4))\le10^{143}$ (for $h\ge10^{75}$) and $\mu(\Gamma(1/3))\le10^{151}$ (for $h\ge10^{79}$), are due to Bruiltet~\cite{Bru}, building on Chudnovsky's elliptic-period method~\cite{Chu} and Philippon's transcendence criterion~\cite{Phi97,Phi99}. Recently, Niedbala Giraudin~\cite{Gir} reported $\mu(\Gamma(1/4))\le3.24\cdot10^{26}$ (for $h\ge5.4\cdot10^7$) and $\mu(\Gamma(1/3))\le1.74\cdot10^{26}$ (for $h\ge4.7\cdot10^7$). Theorem~\ref{th:main} sharpens these exponents by factors exceeding $4.6\cdot10^5$ and $5.4\cdot10^5$, respectively (and Theorem~\ref{th:uniform} by factors exceeding $3.56\cdot10^5$ and $3.57\cdot10^5$), while lowering the explicit height threshold to $10^6$.
 
@@ -251,7 +252,7 @@ For $L_*$ and $S_1,S_2$, we enumerate all nonzero squared lengths $\le64$ of $j^
 because the $i+1$ centered fundamental cells of the origin and first $i$ lattice vectors lie inside the disk of radius $d_i+9/10$ (both half-diagonals are at most $\sqrt3/2<9/10$). For $N-1>n_0$, monotonicity on each forward unit interval gives $\sum_{i=n_0+1}^{N-1}\log d_i\ge\int_{n_0}^{N-1}\log\varphi(s)\,ds$ and $\sum_{i=n_0+1}^{N-1}d_i^{-j}\le\int_{n_0}^{N-1}\varphi(s)^{-j}\,ds$; shorter prefixes use exact sublists. Splitting at $\varphi=8$ yields elementary antiderivatives in $s'=\sqrt{v_\Lambda(s+1)/\pi}-9/10$.
 
 \section{A finite certificate for simultaneous approximation}\label{sec:cells}
-A certificate row records an inclusive degree interval $[l,d]$, odd integers $3\le M\le W_0$, an integer $b\ge M$, rationals $r_L,\lambda>1$ with denominator~$10$, an integer $\tau\ge1$, a separation slope $S$, and the three exact disk counts. Fix $H_0=10^6$. For $H\ge H_0$ set
+A certificate row records an inclusive degree interval $[l,d]$, odd integers $3\le M\le W_0$, an integer $b\ge M$, rationals $r_L,\lambda>1$ with denominator~$10$, an integer $\tau\ge1$, a separation slope $S\ge1$, and the three exact disk counts. Fix $H_0=10^6$. For $H\ge H_0$ set
 \begin{equation}\label{eq:choice}
  t_0=\lceil\tau H\rceil,\qquad
  a=\left\lceil\frac{r_LMt_0}{b+1}\right\rceil,\qquad
@@ -375,7 +376,7 @@ To obtain Theorem~\ref{th:uniform} without an external degree certificate, repla
 \[
  M=36t_*+1,\qquad W_0=40t_*+1,\qquad b=54M,\qquad \tau=8t_*,\qquad r_L=9/5,\qquad \lambda=4,
 \]
-with separation slope $S=L_0 t_*^3$, where $L_0=15\,200$ (square, degree cap $D=7\cdot10^{10}$) or $L_0=16\,100$ (hexagonal, degree cap $D=4.5\cdot10^{10}$). Tiling the retained lattice nodes with unit-width, height-$v_\Lambda$ rectangles traps the node union between two clipped disks of inner and outer radii $(20\pm O(1/48))t_*$, yielding explicit uniform enclosures on $N/t_*^2$, the centroid $\mu_1/(\omega t_*)$ (sharpened to $\le2v_\Lambda/(3t_*)$ by row pairing), the second moment $\mu_2/(\omega t_*)^2$, and the neighbor sums $L_*,S_1,S_2$ for every $t_*\ge48$. After normalizing by $t_*^2$, both inequalities of~\eqref{eq:cells} reduce to two fixed scalar sign checks per lattice (contraction margins $>15.87$ and $>5.51$, separation margins $>78.64$ and $>99.99$), all proved by rational interval arithmetic inside Lean's kernel. Setting $t_{\max}=1+\lfloor\sqrt{D-1}\rfloor$, $K=L_0\max(48^3,t_{\max}+7)$, $U=K+\lceil(10K+100)/H_0\rceil$, and $J^{\mathrm{uni}}=UD+cKm+1$ yields:
+with separation slope $S=L_0 t_*^3$, where $L_0=15\,200$ (square, degree cap $D=7\cdot10^{10}$) or $L_0=16\,100$ (hexagonal, degree cap $D=4.5\cdot10^{10}$). Tiling the retained lattice nodes with unit-width, height-$v_\Lambda$ rectangles traps the node union between two clipped disks of inner and outer radii $(20\pm O(1/48))t_*$, yielding explicit uniform enclosures on $N/t_*^2$, the centroid $\mu_1/(\omega t_*)$ (sharpened to $\le2v_\Lambda/(3t_*)$ by row pairing), the second moment $\mu_2/(\omega t_*)^2$, and the neighbor sums $L_*,S_1,S_2$ for every $t_*\ge48$. After normalizing by $t_*^2$, both inequalities of~\eqref{eq:cells} reduce to two fixed scalar sign checks per lattice (contraction margins $>15.87$ and $>5.51$, separation margins $>78.64$ and $>99.99$), all proved by rational interval arithmetic inside Lean's kernel. Keeping the same $\beta=999/1000$ and $\eta_0=208/625$ as in Section~\ref{sec:conv} and setting $t_{\max}=1+\lfloor\sqrt{D-1}\rfloor$, $K=L_0\max(48^3,t_{\max}+7)$, $U=K+\lceil(10K+100)/H_0\rceil$ (a slightly looser integer rounding than Section~\ref{sec:conv}'s~$20$ that still satisfies~\eqref{eq:conversion}), and $J^{\mathrm{uni}}=UD+cKm+1$ yields:
 \[
 {\small\setlength{\arraycolsep}{4pt}
 \begin{array}{lrrrrr}
@@ -384,7 +385,7 @@ with separation slope $S=L_0 t_*^3$, where $L_0=15\,200$ (square, degree cap $D=
  \text{hexagonal}&45\,000\,000\,000&3\,415\,454\,000&3\,415\,488\,155&32\,496\,560\,409&\Jtuni
 \end{array}}
 \]
-Applying Section~\ref{sec:conv} with these parameters proves Theorem~\ref{th:uniform}. Full geometric derivations are documented in \texttt{uniform-disk/README.md} and formalized in \texttt{lean/GammaUniform*.lean}.
+Applying Section~\ref{sec:conv} with these parameters proves Theorem~\ref{th:uniform}. The geometric enclosures above are only sketched here; complete proofs are documented in \texttt{uniform-disk/README.md} and formally verified in \texttt{lean/GammaUniform*.lean}.
 
 \paragraph{Reproduction and certificate.}
 The written proof reduces Theorem~\ref{th:main} to~\eqref{eq:cells}, \eqref{eq:conversion}, and the elementary period comparisons above. The repository (\href{https://github.com/prajaybasu/gamma-measure}{\texttt{github.com/prajaybasu/gamma-measure}}, MIT License with Apache-2.0 upstream attributions in \texttt{NOTICE}; SageMath~10.9 and a C++17 compiler) contains \texttt{release/\allowbreak disk-certificate.json} (identical byte-for-byte to \texttt{lean/\allowbreak disk-certificate.json}, where the JSON key \texttt{mu} stores the integer exponent~$J$), the horizontal-row generator, and the independent vertical-column verifier. The SHA-256 digest of \texttt{disk-certificate.json} is
@@ -404,7 +405,7 @@ The Lean~4 formalization (Lean and Mathlib~\texttt{v4.37.0-rc1}, pinned at the r
 \item \emph{Zero-hypothesis, table-free proof of Theorem~\ref{th:uniform}:} The headline theorem \texttt{GammaMeasure.\allowbreak main} in \texttt{Challenge.lean} and \texttt{Solution.lean} (identical to \texttt{GammaExponent.\allowbreak main}) has no mathematical hypotheses and is stated directly in Mathlib vocabulary. For each of $\Gamma(1/4)$ and $\Gamma(1/3)$, it proves three clauses: the eventual $q^{-\nu}$ lower bound for every $\nu>J^{\mathrm{uni}}$ and all integer fractions $p/q$, the corresponding explicit supremum bound over infinitely many rational approximants (which is non-vacuous because the first clause bounds the set), and the effective bound $|\Gamma_*-p/q|>e^{-J^{\mathrm{uni}}h}$ for every $p,q\in\Z$ with $q>0$ and $h\ge10^6$. Companion theorems \texttt{quarter\_not\_\allowbreak liouvilleWith} and \texttt{third\_not\_\allowbreak liouvilleWith} in \texttt{GammaMeasure.\allowbreak UniformLaw} also express the exponent bounds via Mathlib's \texttt{LiouvilleWith} predicate. All classical inputs---the CM period normalizations, the canonical sigma bound via rotation orbits, Diaz's three-root inequality from the integer resultant, and the Rosser--Schoenfeld prime bound---as well as all disk margins up to the caps $7\cdot10^{10}$ and $4.5\cdot10^{10}$ are proved inside Lean.
 \item \emph{Conditional Lean release proof of Theorem~\ref{th:main}:} In \texttt{lean/GammaReleaseEndpoint.lean}, the theorems \texttt{quarter\_\allowbreak release\_\allowbreak effective}, \texttt{third\_\allowbreak release\_\allowbreak effective}, and their \texttt{release\_\allowbreak exponent} companions prove the sharper exponents $J_{1/4}$ and $J_{1/3}$ conditional only on \texttt{DiskCell.Replay} for the $897$ cells (defined in \texttt{lean/\allowbreak GammaReplayGeometry.lean} to package each cell's node count, two integer moments, and two strict margins~\eqref{eq:cells}, which are verified externally in 224-bit MPFI arithmetic). All classical inputs are discharged inside Lean for these release endpoints as well.
 \end{enumerate}
-No project declaration depends on any axiom beyond \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; \texttt{lake comparator} verifies \texttt{GammaMeasure.main} under Lean's kernel, NanoDa, and con-ron.
+No project declaration depends on any axiom beyond \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; \texttt{lake comparator} verifies \texttt{GammaMeasure.main} under Lean's kernel, \texttt{nanoda}, and \texttt{con-ron}.
 
 \paragraph{AI Assistance.}
 This work was developed with substantial assistance from large language models,
