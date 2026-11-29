@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Effective irrationality measures for Gamma(1/4) and Gamma(1/3)"
+  description: >-
+    Zero-hypothesis, table-free Lean 4 formalization of effective irrationality
+    measures for Gamma(1/4) and Gamma(1/3): for every integer fraction p/q
+    (q > 0) of natural logarithmic height h = log max(|p|, q) >= 10^6,
+    |Gamma(1/4) - p/q| > exp(-909688988913294915201 * h) and
+    |Gamma(1/3) - p/q| > exp(-486668488680482058001 * h), together with the
+    corresponding eventual denominator bounds and irrationality-exponent
+    supremum bounds. All classical inputs (CM period evaluations, canonical
+    sigma growth via rotation orbits, Diaz's three-root inequality via integer
+    resultants, and the Rosser-Schoenfeld Chebyshev estimate) and all disk
+    margins up to the degree caps are proved inside Lean. The repository also
+    contains an accompanying paper and 224-bit interval certificate establishing
+    sharper exponents (701934971139715373915 and 319102607999910413669) whose
+    Lean release endpoints depend only on the 897-cell numerical replay premise.
+  authors:
+    - "Prajay Basu"
+  license: "MIT"
+  responsible_maintainers:
+    - "Prajay Basu"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82", "11J81", "11J89"]
+
+sources:
+  - title: "Effective irrationality measures for Gamma(1/4) and Gamma(1/3)"
+    authors:
+      - "Prajay Basu"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original proof and accompanying manuscript (paper/main.pdf / paper/main.tex) and uniform-disk note (uniform-disk/README.md) in this repository."
+  - title: "Irrationality measures for Gamma(1/4) and Gamma(1/3)"
+    authors:
+      - "David Niedbala Giraudin"
+    id: "arXiv:2611.01711"
+    type: "article"
+    relationship: "background"
+    note: "Provides the torsion-point Hermite-interpolation architecture refined in this work."
+  - title: "D'une mesure d'approximation simultanee a une mesure d'irrationalite: le cas de Gamma(1/4) et Gamma(1/3)"
+    authors:
+      - "Sylvain Bruiltet"
+    type: "article"
+    location: "Acta Arith. 104 (2002), 243-281"
+    relationship: "background"
+  - title: "Une nouvelle propriete d'approximation diophantienne"
+    authors:
+      - "Guy Diaz"
+    type: "article"
+    location: "C. R. Acad. Sci. Paris Ser. I 324 (1997), 969-972"
+    relationship: "background"
+  - title: "Approximate formulas for some functions of prime numbers"
+    authors:
+      - "J. Barkley Rosser"
+      - "Lowell Schoenfeld"
+    type: "article"
+    location: "Illinois J. Math. 6 (1962), 64-94"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/telaviv/waldschmidt-subgroup-theorem"
+    relationship: "adapts"
+    note: "Apache-2.0 Weierstrass sigma/Legendre and lemniscate period foundations adapted in lean/LSG/, GammaCMPeriods.lean, and GammaAnalyticRows.lean (see NOTICE)."
+  - id: "https://github.com/bjbraams/lean-DLMF"
+    relationship: "adapts"
+    note: "Apache-2.0 equianharmonic period evaluation adapted to full-period normalization in GammaHexIntegral.lean, GammaHexLattice.lean, and GammaHexPeriod.lean (see NOTICE)."
+  - id: "https://github.com/teorth/IEANTN"
+    relationship: "adapts"
+    note: "Apache-2.0 Rosser-Schoenfeld (3.35) proof (upstream PrimeNumberTheoremAnd) adapted in lean/RS12/ with module headers and kernel arithmetic (see NOTICE)."
+
+status:
+  scope: >-
+    GammaMeasure.main (Challenge.lean / Solution.lean) proves the complete
+    table-free, zero-hypothesis effective and asymptotic irrationality bounds
+    909688988913294915201 for Gamma(1/4) and 486668488680482058001 for
+    Gamma(1/3) from logarithmic height h >= 10^6, stated purely in Mathlib
+    vocabulary. The sharper tabulated exponents of Theorem 1 in paper/main.tex
+    (701934971139715373915 and 319102607999910413669) are formalized separately
+    in lean/GammaReleaseEndpoint.lean conditional only on DiskCell.Replay for
+    the 897 cells verified externally in 224-bit MPFI arithmetic.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GammaMeasure.main"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Fable 5.2", "Gemini 4 Neon", "GPT-6.2 Astra", "Codex"]
+      framework: "AI-assisted CLI and coding agents"
+      tool_setup: "Lean 4 v4.37.0-rc1, Mathlib v4.37.0-rc1, Lake, SageMath, C++17"
+      cost:
+        wall_time: "several days"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Human-directed mathematical refinements, formalization architecture, and independent adversarial auditing."
+  spend_usd: "subscription-based"
+  notes: "Human author directed the mathematical refinements and verification standards; LLMs assisted with Lean 4 formalization, interval-arithmetic verifiers, manuscript drafting, and independent audits."
+
+fidelity:
+  divergences: >-
+    The unconditional Comparator theorem GammaMeasure.main formalizes Theorem 2
+    of paper/main.tex (the table-free uniform disk law, giving exponents
+    909688988913294915201 and 486668488680482058001), which are 29.6% and 52.5%
+    larger than the sharper 897-cell certificate bounds in Theorem 1 of
+    paper/main.tex (701934971139715373915 and 319102607999910413669), while
+    using the same height threshold h >= 10^6 and requiring no external
+    certificate replay.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Prajay Basu"
+  notes: "Verified via full Lake build (0 warnings), AuditAxioms sweep of 3,065 project declarations (including RS12), lake comparator with NanoDa and con-ron independent kernels, external 897-cell MPFI replay, and independent AI adversarial audits (including full Lean audit and manuscript/statement review)."
+
+alignment:
+  namespace: "GammaMeasure"
+  statements:
+    - source: "Theorem 2 (table-free uniform disk law)"
+      lean: "GammaMeasure.main"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional table-free bounds for Gamma(1/4) and Gamma(1/3) stated in pure Mathlib vocabulary."
+    - source: "Theorem 1 (sharper 897-cell certificate bounds)"
+      lean: "GammaMeasure.quarter_release_effective"
+      module: "GammaReleaseEndpoint"
+      status: "adapted"
+      note: "Formalized conditional only on DiskCell.Replay for the 454 square cells (and third_release_effective for the 443 hexagonal cells)."
+
+acknowledgements: "Built on Lean 4 and Mathlib; adapts Apache-2.0 modules from telaviv/waldschmidt-subgroup-theorem, bjbraams/lean-DLMF, and teorth/IEANTN (see NOTICE); developed with substantial LLM assistance."

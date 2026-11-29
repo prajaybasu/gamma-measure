@@ -1,6 +1,6 @@
 # Lean coverage of the Gamma measure deductions
 
-Run `lake exe cache get && lake build` here. The default targets compile the proofs and run the transitive axiom audit. Run `lake env lean AuditAxioms.lean` to print the individual results again. The toolchain and Mathlib revisions are pinned in this directory. The only allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. See [the exact theorem inventory](AuditAxioms.lean) and [statements and proofs](GammaMeasure.lean).
+Run `lake exe cache get && lake build` from the repository root. The default targets compile the proofs, build `Solution.lean`, and run the transitive axiom audit. Run `./scripts/verify-comparator.sh` from the repository root to verify `Solution.lean` against `Challenge.lean` using `lake comparator` (including the bundled NanoDa and con-ron kernels). The toolchain and Mathlib revisions are pinned at the repository root. The only allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. See [the exact theorem inventory](AuditAxioms.lean) and [statements and proofs](GammaMeasure.lean).
 
 ## Table-free Gamma bounds
 

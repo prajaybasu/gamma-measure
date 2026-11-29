@@ -1,7 +1,7 @@
 name = "gamma_measure"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["GammaMeasure", "AuditAxioms"]
+defaultTargets = ["GammaMeasure", "AuditAxioms", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -16,266 +16,359 @@ scope = "leanprover-community"
 rev = "v4.37.0-rc1"
 
 [[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
 name = "GammaMeasure"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "AuditAxioms"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaPlaceHeight"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaExtrapolation"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiskInterpolation"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaHexJets"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaHexHeight"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaHexGerm"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaSquareJets"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaTorsionJets"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaLocalContact"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaEllipticContact"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaCommunityInputs"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "LSG"
+srcDir = "lean"
 roots = ["LSG.Weierstrass.Legendre"]
 globs = ["LSG.Weierstrass.*", "LSG.LemniscateIndep.*"]
 
 [[lean_lib]]
 name = "GammaPeriodOrbit"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaInvariantFactor"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaPrimitive"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaFractionLeaf"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaExtendDeriv"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaPeriodicField"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaLeafResultant"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaHexIntegral"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaHexLattice"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaHexPeriod"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaCMPeriods"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaTorsionValues"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaSigmaDuplication"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaAnalyticRows"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaShiftedSigma"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaAnalyticTaylor"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaCoordinateResultant"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaConversionEndpoint"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaFormalContact"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaChartContact"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaFullContact"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaRawRank"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaAnalyticIdentification"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaThetaGrowth"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaChartHeight"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDegreeCoverage"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaRowDimensions"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaNodeError"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaRootLattice"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaFiniteHeight"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaBasisLattice"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaRootHeight"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaOuterGrowth"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaRowMargins"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaPivotJets"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiskNodes"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaRawExtrapolation"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaAnalyticVector"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaChartMatrix"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaLatticePacking"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiskDifferences"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiskOrder"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaTailIntegral"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaNeighborSums"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiskCells"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaPhysicalDeterminant"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaEntryBudgets"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaCellSeparation"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaReplayGeometry"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaReleaseEndpoint"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaChartScalars"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformDisk"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformLaw"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformTails"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformTiles"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformChord"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformArea"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformGeometry"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaScalarArithmetic"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformSlacks"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformBudget"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformTransport"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaUniformDeduction"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiskShape"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaChartSeparation"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "RS12"
+srcDir = "lean"
 roots = ["RS12.Proof"]
 globs = ["RS12.*"]
 
 [[lean_lib]]
 name = "GammaUniformPrime"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiazVandermonde"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaIrrationalityExponent"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaSigmaOrbit"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaDiazRoots"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaExponentStatement"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "GammaExponent"
+srcDir = "lean"

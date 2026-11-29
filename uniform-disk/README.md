@@ -57,7 +57,7 @@ For the all-degree deduction, lengths are divided by the period times the scale 
 From the repository root, build the two effective and two asymptotic endpoints with
 
 ```sh
-(cd lean && lake build GammaIrrationalityExponent)
+lake build GammaIrrationalityExponent Solution
 ```
 
 This target imports no degree table and requires no external numerical replay. The full `lake build` also checks the sharper tabulated branch and runs the project axiom audit. The original independent 224-bit comparison of the fixed envelopes is available with `DOT_SAGE=$(mktemp -d) sage -python uniform-disk/verify_constants.py`.
