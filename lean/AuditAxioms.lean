@@ -1,6 +1,13 @@
 module
 
 import all GammaMeasure
+import all GammaUniformDisk
+import all GammaUniformGeometry
+import all GammaUniformArea
+import all GammaUniformChord
+import all GammaUniformTiles
+import all GammaUniformTails
+import all GammaUniformLaw
 import all GammaNodeError
 import all GammaLatticePacking
 import all GammaNeighborSums
@@ -337,7 +344,9 @@ run_cmd do
           `GammaAnalyticVector, `GammaChartMatrix, `GammaLatticePacking, `GammaDiskDifferences,
           `GammaDiskOrder, `GammaTailIntegral, `GammaNeighborSums, `GammaDiskCells,
           `GammaPhysicalDeterminant, `GammaEntryBudgets, `GammaCellSeparation,
-          `GammaReplayGeometry, `GammaChartScalars, `GammaReleaseEndpoint] do
+          `GammaReplayGeometry, `GammaChartScalars, `GammaReleaseEndpoint,
+          `GammaUniformDisk, `GammaUniformLaw, `GammaUniformTails, `GammaUniformTiles,
+          `GammaUniformChord, `GammaUniformArea, `GammaUniformGeometry] do
     let mut count : Nat := 0
     for (name, _) in env.constants.toList do
       let some idx := env.getModuleIdxFor? name | continue
@@ -360,3 +369,9 @@ run_cmd do
 #print axioms GammaMeasure.third_release_exponent
 #print axioms GammaMeasure.quarter_release_effective
 #print axioms GammaMeasure.third_release_effective
+
+#print axioms GammaMeasure.UniformLaw.clipped_node_energy_upper
+#print axioms GammaMeasure.UniformLaw.scaled_geometry
+#print axioms GammaMeasure.UniformLaw.physical_moments
+#print axioms GammaMeasure.UniformLaw.quarter_exponent
+#print axioms GammaMeasure.UniformLaw.third_exponent

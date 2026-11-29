@@ -211,3 +211,24 @@ name = "GammaReleaseEndpoint"
 
 [[lean_lib]]
 name = "GammaChartScalars"
+
+[[lean_lib]]
+name = "GammaUniformDisk"
+
+[[lean_lib]]
+name = "GammaUniformLaw"
+
+[[lean_lib]]
+name = "GammaUniformTails"
+
+[[lean_lib]]
+name = "GammaUniformTiles"
+
+[[lean_lib]]
+name = "GammaUniformChord"
+
+[[lean_lib]]
+name = "GammaUniformArea"
+
+[[lean_lib]]
+name = "GammaUniformGeometry"
