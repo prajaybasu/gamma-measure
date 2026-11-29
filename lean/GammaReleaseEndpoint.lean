@@ -163,7 +163,7 @@ theorem quarter_rows_of_replay (data : DiskThetaInput false) (rs : PrimeEstimate
   obtain ⟨c,hc,rfl⟩ := List.mem_map.mp hr
   have valid := List.all_eq_true.mp disk_cell_shapes.2.2.1 c hc
   apply separation_of_cell_margins false c valid _ data rs
-  apply (replay c hc).margins data.period <;> simp [DiskCell.valid] at valid <;> grind
+  apply (replay c hc).margins data.period valid <;> simp [DiskCell.valid] at valid <;> grind
 
 theorem third_rows_of_replay (data : DiskThetaInput true) (rs : PrimeEstimate)
     (replay : ∀ c ∈ thirdDiskCells, c.Replay true) :
@@ -173,7 +173,7 @@ theorem third_rows_of_replay (data : DiskThetaInput true) (rs : PrimeEstimate)
   obtain ⟨c,hc,rfl⟩ := List.mem_map.mp hr
   have valid := List.all_eq_true.mp disk_cell_shapes.2.2.2 c hc
   apply separation_of_cell_margins true c valid _ data rs
-  apply (replay c hc).margins data.period <;> simp [DiskCell.valid] at valid <;> grind
+  apply (replay c hc).margins data.period valid <;> simp [DiskCell.valid] at valid <;> grind
 
 theorem quarter_release_exponent (data : DiskThetaInput false) (primes : PrimeEstimate)
     (diaz : DiazAt quarterXi) (replay : ∀ c ∈ quarterDiskCells, c.Replay false)
