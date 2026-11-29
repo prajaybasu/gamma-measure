@@ -7,6 +7,15 @@ public import GammaIrrationalityExponent
 namespace GammaExponent
 open GammaMeasure GammaMeasure.UniformLaw Set Real
 
+private def Bounds (x J : ℝ) : Prop :=
+  (∀ ν : ℝ, J < ν → ∃ Q : ℤ, 2 ≤ Q ∧ ∀ p q : ℤ, Q ≤ q →
+    (q : ℝ) ^ (-ν) ≤ |x - (p : ℝ) / q|) ∧
+  sSup {ν : ℝ | 0 < ν ∧ Set.Infinite {r : ℚ | 2 ≤ r.den ∧
+    0 < |x - (r : ℝ)| ∧ |x - (r : ℝ)| < (r.den : ℝ) ^ (-ν)}} ≤ J ∧
+  (∀ p q : ℤ, 0 < q →
+    let h := Real.log (max |(p : ℝ)| (q : ℝ))
+    10 ^ 6 ≤ h → Real.exp (-J * h) < |x - (p : ℝ) / q|)
+
 private theorem prove_bounds {x J : ℝ} (hx : |x| < 4) (hJ : 0 ≤ J)
     (eff : ∀ (p : ℤ) (q : ℕ), 0 < q → 1000000 ≤ rationalLogHeight p q →
       exp (-J * rationalLogHeight p q) < |(p : ℝ) / q - x|) : Bounds x J := by

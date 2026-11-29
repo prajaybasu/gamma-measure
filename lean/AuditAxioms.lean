@@ -364,7 +364,7 @@ run_cmd do
           `GammaUniformTransport, `GammaUniformDeduction,
           `GammaExponentStatement, `GammaExponent, `GammaUniformPrime,
           `GammaSigmaOrbit, `GammaDiazRoots,
-          `GammaDiazVandermonde, `GammaIrrationalityExponent] do
+          `GammaDiazVandermonde, `GammaIrrationalityExponent, `RS12] do
     let mut count : Nat := 0
     for (name, _) in env.constants.toList do
       let some idx := env.getModuleIdxFor? name | continue

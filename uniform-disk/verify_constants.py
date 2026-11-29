@@ -98,7 +98,7 @@ def verify(hexagonal, D, slope):
     J = U*D+c_chart*K*m+1
     assert 208*D*m > 625*J and (U-K)*H >= 10*K+100
     print('hexagonal' if hexagonal else 'square', 'normalized contraction slack',contraction,
-          'normalized slope slack',slope_slack,'conditional J',J)
+          'normalized slope slack',slope_slack,'uniform-law J',J)
 
 
 if __name__ == '__main__':

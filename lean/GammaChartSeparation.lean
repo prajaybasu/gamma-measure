@@ -11,8 +11,9 @@ namespace GammaMeasure
 open Real Complex Filter NumberField LSG.Weierstrass
 open scoped Topology
 
-/-- The classical theta identities for each lattice
-needed for uniform sigma growth. The period is the full real period. -/
+/-- Optional classical theta-identity interface for each lattice (superseded by
+`chart_sigma_global` in `GammaSigmaOrbit`, which proves the sigma growth bound
+directly from the canonical product). The period is the full real period. -/
 structure DiskThetaInput (hex : Bool) where
   ratio : ℂ
   den : ℂ

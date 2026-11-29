@@ -4,7 +4,7 @@ public import GammaDiazVandermonde
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Data.Fin.Tuple.Sort
 
-/-! Root products for the three-root form of the Díaz inequality. -/
+/-! Root products for the three-root form of the Diaz inequality. -/
 
 @[expose] public noncomputable section
 namespace GammaMeasure
@@ -237,7 +237,7 @@ private theorem selected_root {n : ℕ} (x : ℂ) (v : Fin n → ℂ)
     _ ≤ _ := (le_mul_of_one_le_right (by dsimp [E]; positivity) cp).trans
       (le_mul_of_one_le_right (by dsimp [E]; positivity) (one_le_pow₀ mp))
 
-/-- Díaz's nearest-root inequality for every real argument, specialized to three roots. -/
+/-- Diaz's nearest-root inequality for every real argument, specialized to three roots. -/
 theorem diazAt_all (x : ℝ) : DiazAt x := by
   classical
   intro Q hi hd he

@@ -2,6 +2,7 @@ module
 public import GammaChartSeparation
 public import GammaReplayGeometry
 public import GammaDiskCells
+public import GammaUniformPrime
 import all GammaDegreeCoverage
 import all GammaDiskCells
 
@@ -11,59 +12,61 @@ namespace GammaMeasure
 open Real Complex Filter NumberField LSG.Weierstrass
 open scoped Topology
 
-theorem quarter_rows_of_replay (data : DiskThetaInput false) (rs : PrimeEstimate)
+theorem quarter_rows_of_replay
     (replay : ∀ c ∈ quarterDiskCells, c.Replay false) :
     ∀ r ∈ quarterDegreeRows, DiskRowSeparation r true quarterXi (Real.Gamma (1/4)) := by
   rw [← quarter_cell_projection]
   intro r hr
   obtain ⟨c,hc,rfl⟩ := List.mem_map.mp hr
   have valid := List.all_eq_true.mp disk_cell_shapes.2.2.1 c hc
-  apply separation_of_cell_margins false c valid _ data rs
-  apply (replay c hc).margins data.period valid <;> simp [DiskCell.valid] at valid <;> grind
+  apply separation_of_cell_margins_direct false c valid _ UniformLaw.rosserSchoenfeldPrimeEstimate
+  apply (replay c hc).margins (chart_period_bounds false).1 valid <;>
+    simp [DiskCell.valid] at valid <;> grind
 
-theorem third_rows_of_replay (data : DiskThetaInput true) (rs : PrimeEstimate)
+theorem third_rows_of_replay
     (replay : ∀ c ∈ thirdDiskCells, c.Replay true) :
     ∀ r ∈ thirdDegreeRows, DiskRowSeparation r false thirdXi (Real.Gamma (1/3)) := by
   rw [← third_cell_projection]
   intro r hr
   obtain ⟨c,hc,rfl⟩ := List.mem_map.mp hr
   have valid := List.all_eq_true.mp disk_cell_shapes.2.2.2 c hc
-  apply separation_of_cell_margins true c valid _ data rs
-  apply (replay c hc).margins data.period valid <;> simp [DiskCell.valid] at valid <;> grind
+  apply separation_of_cell_margins_direct true c valid _ UniformLaw.rosserSchoenfeldPrimeEstimate
+  apply (replay c hc).margins (chart_period_bounds true).1 valid <;>
+    simp [DiskCell.valid] at valid <;> grind
 
-theorem quarter_release_exponent (data : DiskThetaInput false) (primes : PrimeEstimate)
-    (diaz : DiazAt quarterXi) (replay : ∀ c ∈ quarterDiskCells, c.Replay false)
+theorem quarter_release_exponent
+    (replay : ∀ c ∈ quarterDiskCells, c.Replay false)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ Q : ℕ, ∀ q ≥ Q, ∀ a : ℤ, a.natAbs.Coprime q →
       (q:ℝ)^(-((701934971139715373915:ℝ)+ε)) < |Real.Gamma (1/4)-(a:ℝ)/q| :=
-  quarter_exponent_from_disk_rows diaz (quarter_rows_of_replay data primes replay) ε hε
+  quarter_exponent_from_disk_rows (diazAt_all quarterXi) (quarter_rows_of_replay replay) ε hε
 
-theorem third_release_exponent (data : DiskThetaInput true) (primes : PrimeEstimate)
-    (diaz : DiazAt thirdXi) (replay : ∀ c ∈ thirdDiskCells, c.Replay true)
+theorem third_release_exponent
+    (replay : ∀ c ∈ thirdDiskCells, c.Replay true)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ Q : ℕ, ∀ q ≥ Q, ∀ a : ℤ, a.natAbs.Coprime q →
       (q:ℝ)^(-((319102607999910413669:ℝ)+ε)) < |Real.Gamma (1/3)-(a:ℝ)/q| :=
-  third_exponent_from_disk_rows diaz (third_rows_of_replay data primes replay) ε hε
+  third_exponent_from_disk_rows (diazAt_all thirdXi) (third_rows_of_replay replay) ε hε
 
-theorem quarter_release_effective (data : DiskThetaInput false) (primes : PrimeEstimate)
-    (diaz : DiazAt quarterXi) (replay : ∀ c ∈ quarterDiskCells, c.Replay false)
+theorem quarter_release_effective
+    (replay : ∀ c ∈ quarterDiskCells, c.Replay false)
     (a : ℤ) (q : ℕ) (hq : 0 < q) (red : a.natAbs.Coprime q)
     (high : 1000000 ≤ rationalLogHeight a q) :
     Real.exp (-(701934971139715373915:ℝ)*rationalLogHeight a q) < |Real.Gamma (1/4)-(a:ℝ)/q| := by
   rw [abs_sub_comm]
-  apply quarter_effective_of_separation _ _ high diaz
+  apply quarter_effective_of_separation _ _ high (diazAt_all quarterXi)
   exact separation_from_period_pair _ true _ _ _ _ (by norm_num) root_height_comparison
     (period_pair_from_rows quarterDegreeRows true _ _ quarter_degree_cover
-      (quarter_rows_of_replay data primes replay)) a q red hq high
+      (quarter_rows_of_replay replay)) a q red hq high
 
-theorem third_release_effective (data : DiskThetaInput true) (primes : PrimeEstimate)
-    (diaz : DiazAt thirdXi) (replay : ∀ c ∈ thirdDiskCells, c.Replay true)
+theorem third_release_effective
+    (replay : ∀ c ∈ thirdDiskCells, c.Replay true)
     (a : ℤ) (q : ℕ) (hq : 0 < q) (red : a.natAbs.Coprime q)
     (high : 1000000 ≤ rationalLogHeight a q) :
     Real.exp (-(319102607999910413669:ℝ)*rationalLogHeight a q) < |Real.Gamma (1/3)-(a:ℝ)/q| := by
   rw [abs_sub_comm]
-  apply third_effective_of_separation _ _ high diaz
+  apply third_effective_of_separation _ _ high (diazAt_all thirdXi)
   exact separation_from_period_pair _ false _ _ _ _ (by norm_num) root_height_comparison
     (period_pair_from_rows thirdDegreeRows false _ _ third_degree_cover
-      (third_rows_of_replay data primes replay)) a q red hq high
+      (third_rows_of_replay replay)) a q red hq high
 end GammaMeasure

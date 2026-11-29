@@ -2,7 +2,7 @@ module
 public import GammaPlaceHeight
 public import Mathlib.LinearAlgebra.Vandermonde
 
-/-! Splitting the three roots closest to the evaluation point in the Díaz inequality. -/
+/-! Splitting the three roots closest to the evaluation point in the Diaz inequality. -/
 @[expose] public section
 namespace GammaMeasure
 open Finset Matrix

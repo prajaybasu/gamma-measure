@@ -7,7 +7,7 @@ For degree $d\ge1$, put $t=\max(48,1+\lfloor\sqrt{d-1}\rfloor)$. Both period lat
 | 1/4 | 70,000,000,000 | 15,200 | 909,688,988,913,294,915,201 |
 | 1/3 | 45,000,000,000 | 16,100 | 486,668,488,680,482,058,001 |
 
-Both exponents hold from logarithmic height $10^6$. The theorem `UniformLaw.uniform_budgets` proves the two inequalities for the actual nodes at every degree up to the indicated cap. The proof bounds the canonical sigma product on the two period lattices and derives Díaz’s three-root estimate for every real argument. [Sigma bound](../lean/GammaSigmaOrbit.lean) · [Root inequality](../lean/GammaDiazRoots.lean) Lean supplies the Rosser–Schoenfeld estimate from its ported proof and checks all numerical comparisons in the uniform law. The [exponent theorems](../lean/GammaIrrationalityExponent.lean) also express the bounds using Mathlib’s `LiouvilleWith` predicate.
+Both exponents hold from logarithmic height $10^6$. The theorem `UniformLaw.uniform_budgets` proves the two inequalities for the actual nodes at every degree up to the indicated cap. The proof bounds the canonical sigma product on the two period lattices and derives Diaz's three-root estimate for every real argument. [Sigma bound](../lean/GammaSigmaOrbit.lean) · [Root inequality](../lean/GammaDiazRoots.lean) Lean supplies the Rosser–Schoenfeld estimate from its ported proof and checks all numerical comparisons in the uniform law. The [exponent theorems](../lean/GammaIrrationalityExponent.lean) also express the bounds using Mathlib's `LiouvilleWith` predicate.
 
 ## Which disk is counted?
 

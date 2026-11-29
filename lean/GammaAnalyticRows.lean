@@ -1,8 +1,9 @@
 /-
 Copyright (c) 2026. Upstream author: Shawn Krisman.
+Released under Apache 2.0 license as described in lean/LSG/LICENSE (see NOTICE).
 The logarithmic-derivative argument in sigma_times_wp follows
-LSG/Weierstrass/OrderTwo.lean, e116a28c34810a802868965d00d2ae986fa627e7
-(Apache 2.0). The row evaluations use the full-period normalization.
+LSG/Weierstrass/OrderTwo.lean, e116a28c34810a802868965d00d2ae986fa627e7.
+Modified in 2026 for gamma-measure: full-period normalization and row evaluations.
 -/
 module
 public import GammaTorsionValues
