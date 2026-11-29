@@ -125,14 +125,14 @@ theorem margins {hex : Bool} (bud : Budgets hex) {d : ℕ} (lo : 1 ≤ d)
 
 def slopeCap (hex : Bool) : ℕ := slopeFactor hex * max (48^3) (scale (degreeCap hex)+7)
 
-theorem pair {hex : Bool} (data : DiskThetaInput hex) (primes : PrimeEstimate)
+theorem pair {hex : Bool} (primes : PrimeEstimate)
     (bud : Budgets hex) : PeriodPairSeparation (degreeCap hex) (!hex)
       (if hex then thirdXi else quarterXi) (if hex then Real.Gamma (1/3) else Real.Gamma (1/4))
       (slopeCap hex) := by
   intro F nf α d H dim cap high height
   have lo := Module.finrank_pos.trans_le dim
-  have sep := separation_of_cell_margins hex (cell hex d) (valid hex d lo cap)
-    (margins bud lo cap) data primes F α H dim high height
+  have sep := separation_of_cell_margins_direct hex (cell hex d) (valid hex d lo cap)
+    (margins bud lo cap) primes F α H dim high height
   apply le_trans _ sep
   apply Real.exp_le_exp.mpr
   have rate : slopeFactor hex*(scale d)^3 ≤ slopeCap hex*d := by
@@ -160,52 +160,52 @@ private theorem slope_at_cap (hex : Bool) :
   rw [slopeCap, scale_at_cap]
   cases hex <;> norm_num [slopeFactor]
 
-theorem quarter_effective (theta : DiskThetaInput false) (primes : PrimeEstimate)
+theorem quarter_effective (primes : PrimeEstimate)
     (diaz : DiazAt quarterXi) (bud : Budgets false)
-    (p : ℤ) (q : ℕ) (red : p.natAbs.Coprime q) (pos : 0 < q)
+    (p : ℤ) (q : ℕ) (pos : 0 < q)
     (high : 1000000 ≤ rationalLogHeight p q) :
     exp (-(909688988913294915201 : ℝ) * rationalLogHeight p q) <
       |(p:ℝ)/q - Real.Gamma (1/4)| := by
-  have h := pair theta primes bud
+  have h := pair primes bud
   rw [slope_at_cap] at h
-  have sep := separation_from_period_pair 70000000000 true quarterXi (Real.Gamma (1/4))
+  have sep := separation_from_period_pair_all 70000000000 true quarterXi (Real.Gamma (1/4))
     39049149593 4021661600 (by norm_num) root_height_comparison h
   apply concrete_conversion 70000000000 4021661600 4021701817 4 39049149593 _ _ _ _ _ true
     (by decide) (by norm_num) (by norm_num) high (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) quarter_inputs.1.1 quarter_inputs.1.2
-    quarter_inputs.2.le diaz (sep p q red pos high)
+    quarter_inputs.2.le diaz (sep p q pos high)
 
-theorem third_effective (theta : DiskThetaInput true) (primes : PrimeEstimate)
+theorem third_effective (primes : PrimeEstimate)
     (diaz : DiazAt thirdXi) (bud : Budgets true)
-    (p : ℤ) (q : ℕ) (red : p.natAbs.Coprime q) (pos : 0 < q)
+    (p : ℤ) (q : ℕ) (pos : 0 < q)
     (high : 1000000 ≤ rationalLogHeight p q) :
     exp (-(486668488680482058001 : ℝ) * rationalLogHeight p q) <
       |(p:ℝ)/q - Real.Gamma (1/3)| := by
-  have h := pair theta primes bud
+  have h := pair primes bud
   rw [slope_at_cap] at h
-  have sep := separation_from_period_pair 45000000000 false thirdXi (Real.Gamma (1/3))
+  have sep := separation_from_period_pair_all 45000000000 false thirdXi (Real.Gamma (1/3))
     32496560409 3415454000 (by norm_num) root_height_comparison h
   apply concrete_conversion 45000000000 3415454000 3415488155 3 32496560409 _ _ _ _ _ false
     (by decide) (by norm_num) (by norm_num) high (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) third_inputs.1.1 third_inputs.1.2
-    third_inputs.2.le diaz (sep p q red pos high)
+    third_inputs.2.le diaz (sep p q pos high)
 
-theorem quarter_exponent (theta : DiskThetaInput false) (primes : PrimeEstimate)
+theorem quarter_exponent (primes : PrimeEstimate)
     (diaz : DiazAt quarterXi) (bud : Budgets false) (ε : ℝ) (he : 0 < ε) :
     ∃ Q : ℕ, ∀ q ≥ Q, ∀ a : ℤ, a.natAbs.Coprime q →
       (q:ℝ)^(-((909688988913294915201 : ℝ)+ε)) < |Real.Gamma (1/4)-(a:ℝ)/q| := by
   apply eventual_exponent (H₀ := 1000000) quarter_inputs.2 (by norm_num) _ ε he
-  intro a q red pos high
+  intro a q _ pos high
   rw [abs_sub_comm]
-  exact quarter_effective theta primes diaz bud a q red pos high
+  exact quarter_effective primes diaz bud a q pos high
 
-theorem third_exponent (theta : DiskThetaInput true) (primes : PrimeEstimate)
+theorem third_exponent (primes : PrimeEstimate)
     (diaz : DiazAt thirdXi) (bud : Budgets true) (ε : ℝ) (he : 0 < ε) :
     ∃ Q : ℕ, ∀ q ≥ Q, ∀ a : ℤ, a.natAbs.Coprime q →
       (q:ℝ)^(-((486668488680482058001 : ℝ)+ε)) < |Real.Gamma (1/3)-(a:ℝ)/q| := by
   apply eventual_exponent (H₀ := 1000000) third_inputs.2 (by norm_num) _ ε he
-  intro a q red pos high
+  intro a q _ pos high
   rw [abs_sub_comm]
-  exact third_effective theta primes diaz bud a q red pos high
+  exact third_effective primes diaz bud a q pos high
 
 end GammaMeasure.UniformLaw

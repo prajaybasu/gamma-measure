@@ -5,6 +5,11 @@ import all GammaUniformDisk
 import all GammaChartSeparation
 import all GammaDiskShape
 import all GammaUniformDeduction
+import all GammaExponent
+import all GammaSigmaOrbit
+import all GammaDiazRoots
+import all GammaDiazVandermonde
+import all GammaIrrationalityExponent
 import all GammaUniformTransport
 import all GammaUniformBudget
 import all GammaUniformSlacks
@@ -356,7 +361,10 @@ run_cmd do
           `GammaUniformChord, `GammaUniformArea, `GammaUniformGeometry,
           `GammaDiskShape, `GammaChartSeparation, `GammaScalarArithmetic,
           `GammaUniformSlacks, `GammaUniformBudget,
-          `GammaUniformTransport, `GammaUniformDeduction] do
+          `GammaUniformTransport, `GammaUniformDeduction,
+          `GammaExponentStatement, `GammaExponent, `GammaUniformPrime,
+          `GammaSigmaOrbit, `GammaDiazRoots,
+          `GammaDiazVandermonde, `GammaIrrationalityExponent] do
     let mut count : Nat := 0
     for (name, _) in env.constants.toList do
       let some idx := env.getModuleIdxFor? name | continue
@@ -395,3 +403,14 @@ run_cmd do
 #print axioms GammaMeasure.UniformLaw.third_effective_analytic
 #print axioms GammaMeasure.UniformLaw.quarter_exponent_analytic
 #print axioms GammaMeasure.UniformLaw.third_exponent_analytic
+
+#print axioms GammaMeasure.irrationalityExponent_eq_iSup_liouvilleWith
+#print axioms GammaMeasure.UniformLaw.quarter_not_liouvilleWith
+#print axioms GammaMeasure.UniformLaw.third_not_liouvilleWith
+
+#print axioms GammaMeasure.chart_sigma_global
+#print axioms GammaMeasure.diazAt_all
+#print axioms GammaMeasure.UniformLaw.quarter_irrationalityExponent_le
+#print axioms GammaMeasure.UniformLaw.third_irrationalityExponent_le
+
+#print axioms GammaExponent.main

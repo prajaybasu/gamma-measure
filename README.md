@@ -11,6 +11,6 @@ cmp lean/disk-certificate.json release/disk-certificate.json
 (cd release && DOT_SAGE=$(mktemp -d) sage -python check_disk.py)
 ```
 
-A second proof uses one disk law for all degrees. It gives irrationality exponents at most 909688988913294915201 and 486668488680482058001 at the same height threshold. Lean checks all numerical inequalities for these bounds. Run `(cd lean && lake build GammaUniformDeduction)` to reproduce them. [Table-free proof and assumptions](uniform-disk/README.md)
+A second proof uses one disk law for all degrees. It gives irrationality exponents at most 909688988913294915201 and 486668488680482058001 at the same height threshold. Lean checks all numerical inequalities for these bounds and proves the Rosser–Schoenfeld estimate. Lean proves the sigma growth bound from the canonical product and the three-root inequality from the integer resultant. The [statement](lean/GammaExponentStatement.lean) gives the eventual denominator estimate, the supremum bound and the effective height estimate using only Mathlib vocabulary. Run `(cd lean && lake build GammaExponent AuditAxioms)` to check the proof.
 
 Original code is distributed under the [MIT License](LICENSE). See [NOTICE](NOTICE) for the upstream Apache-licensed Lean adaptations.

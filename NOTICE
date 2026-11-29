@@ -18,4 +18,14 @@ Revision 1585f72ef686b908561923261945614cd174d852
 GammaHexIntegral.lean, GammaHexLattice.lean and GammaHexPeriod.lean
 adapt the equianharmonic period calculation to the full-period API.
 
+Akula, IEANTN contributors, and Prime Number Theorem and contributors
+https://github.com/teorth/IEANTN
+Revision e25e4f8ac0da83e02286f835b9c10e9310b4097d,
+Solutions/RosserSchoenfeld1962.v1/RS12; upstream source
+https://github.com/hakonlonmo/PrimeNumberTheoremAnd
+revision 81eca5aa3fa4779883a9aeba18e49087c5366e0f.
+The adaptations under lean/RS12/ add module declarations, update Mathlib
+APIs, and replace logarithm bounds and the small-range proof with exact
+kernel computations.
+
 Lean and Mathlib dependencies retain their respective licenses.

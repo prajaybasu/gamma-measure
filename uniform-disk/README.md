@@ -7,7 +7,7 @@ For degree $d\ge1$, put $t=\max(48,1+\lfloor\sqrt{d-1}\rfloor)$. Both period lat
 | 1/4 | 70,000,000,000 | 15,200 | 909,688,988,913,294,915,201 |
 | 1/3 | 45,000,000,000 | 16,100 | 486,668,488,680,482,058,001 |
 
-Both exponents hold from logarithmic height $10^6$. The theorem `UniformLaw.uniform_budgets` proves the two inequalities for the actual nodes at every degree up to the indicated cap. The effective and asymptotic endpoints in [GammaUniformDeduction.lean](../lean/GammaUniformDeduction.lean) take three mathematical inputs: the theta identities for the chart, the Rosser–Schoenfeld prime estimate, and Díaz’s root estimate at the corresponding period parameter. All numerical comparisons for these bounds are proved in Lean.
+Both exponents hold from logarithmic height $10^6$. The theorem `UniformLaw.uniform_budgets` proves the two inequalities for the actual nodes at every degree up to the indicated cap. The proof bounds the canonical sigma product on the two period lattices and derives Díaz’s three-root estimate for every real argument. [Sigma bound](../lean/GammaSigmaOrbit.lean) · [Root inequality](../lean/GammaDiazRoots.lean) Lean supplies the Rosser–Schoenfeld estimate from its ported proof and checks all numerical comparisons in the uniform law. The [exponent theorems](../lean/GammaIrrationalityExponent.lean) also express the bounds using Mathlib’s `LiouvilleWith` predicate.
 
 ## Which disk is counted?
 
@@ -57,7 +57,7 @@ For the all-degree deduction, lengths are divided by the period times the scale 
 From the repository root, build the two effective and two asymptotic endpoints with
 
 ```sh
-(cd lean && lake build GammaUniformDeduction)
+(cd lean && lake build GammaIrrationalityExponent)
 ```
 
 This target imports no degree table and requires no external numerical replay. The full `lake build` also checks the sharper tabulated branch and runs the project axiom audit. The original independent 224-bit comparison of the fixed envelopes is available with `DOT_SAGE=$(mktemp -d) sage -python uniform-disk/verify_constants.py`.

@@ -253,3 +253,29 @@ name = "GammaDiskShape"
 
 [[lean_lib]]
 name = "GammaChartSeparation"
+
+[[lean_lib]]
+name = "RS12"
+roots = ["RS12.Proof"]
+globs = ["RS12.*"]
+
+[[lean_lib]]
+name = "GammaUniformPrime"
+
+[[lean_lib]]
+name = "GammaDiazVandermonde"
+
+[[lean_lib]]
+name = "GammaIrrationalityExponent"
+
+[[lean_lib]]
+name = "GammaSigmaOrbit"
+
+[[lean_lib]]
+name = "GammaDiazRoots"
+
+[[lean_lib]]
+name = "GammaExponentStatement"
+
+[[lean_lib]]
+name = "GammaExponent"

@@ -1,7 +1,7 @@
 module
 public import GammaCellSeparation
 public import GammaThetaGrowth
-public import GammaChartScalars
+public import GammaSigmaOrbit
 import all GammaDiskShape
 import all GammaChartHeight
 
@@ -42,7 +42,7 @@ theorem DiskThetaInput.period {hex : Bool} (_data : DiskThetaInput hex) :
 theorem DiskThetaInput.periodUpper {hex : Bool} (_data : DiskThetaInput hex) :
     6 * chartOmega hex / Real.pi < 8 := (chart_period_bounds hex).2
 
-theorem DiskThetaInput.theta {hex : Bool} (_data : DiskThetaInput hex) :
+theorem chart_theta_le_two (hex : Bool) :
     ‖chartTheta hex‖ ≤ 2 := by
   have hp := (chart_period_bounds hex).1
   rw [chart_theta_norm, div_le_iff₀ (mul_pos (spacing_pos hex) (sq_pos_of_pos (by linarith)))]
@@ -97,8 +97,8 @@ theorem physical_chart_pair (hex : Bool) :
       rw [eq₂]; unfold CM.etaRho CM.r3
       ring_nf
 
-theorem separation_of_cell_margins (hex : Bool) (c : DiskCell) (ok : c.valid = true)
-    (margins : c.Margins hex) (data : DiskThetaInput hex)
+theorem separation_of_cell_margins_direct (hex : Bool) (c : DiskCell) (ok : c.valid = true)
+    (margins : c.Margins hex)
     (rs : ∀ n : ℕ, Real.log ((Finset.Icc 1 n).lcm id : ℕ) ≤ (1.03883:ℝ)*n) :
     DiskRowSeparation c.degreeTriple (!hex)
       (if hex then thirdXi else quarterXi) (if hex then Real.Gamma (1/3) else Real.Gamma (1/4))
@@ -110,15 +110,15 @@ theorem separation_of_cell_margins (hex : Bool) (c : DiskCell) (ok : c.valid = t
   change Real.exp (-(c.slope:ℝ)*H) ≤ max ‖φ (p 0)-chartBeta hex‖ ‖φ (p 1)-chartTheta hex‖
   rw [norm_sub_rev (φ (p 0)),norm_sub_rev (φ (p 1))]
   change _ ≤ Δ
-  have hpos : 0<chartOmega hex := by linarith [data.period]
+  have hpos : 0<chartOmega hex := by linarith [(chart_period_bounds hex).1]
   have βnorm : ‖chartBeta hex‖ = Real.pi/chartOmega hex := by
     simp [chartBeta,Complex.norm_real,Real.norm_eq_abs,abs_of_pos Real.pi_pos,abs_of_pos hpos]
   have half : 1/2 ≤ ‖chartBeta hex‖ := by
     rw [βnorm,le_div_iff₀ hpos]
-    have h := (div_lt_iff₀ Real.pi_pos).mp data.periodUpper
+    have h := (div_lt_iff₀ Real.pi_pos).mp (chart_period_bounds hex).2
     linarith
   have beta : ‖chartBeta hex‖≤3 := by
-    rw [βnorm,div_le_iff₀ hpos]; linarith [Real.pi_lt_four,data.period]
+    rw [βnorm,div_le_iff₀ hpos]; linarith [Real.pi_lt_four,(chart_period_bounds hex).1]
   by_cases close : Δ < 1/2
   · have dx : ‖chartBeta hex-φ (p 0)‖≤Δ := le_max_left ..
     have dy : ‖chartTheta hex-φ (p 1)‖≤Δ := le_max_right ..
@@ -133,15 +133,17 @@ theorem separation_of_cell_margins (hex : Bool) (c : DiskCell) (ok : c.valid = t
       · change ‖φ (p 0)‖≤4
         exact (triangle (φ (p 0)) (chartBeta hex)).trans (by linarith [dx])
       · change ‖φ (p 1)‖≤4
-        exact (triangle (φ (p 1)) (chartTheta hex)).trans (by linarith [dy,data.theta])
+        exact (triangle (φ (p 1)) (chartTheta hex)).trans
+          (by linarith [dy, chart_theta_le_two hex])
     obtain ⟨sign,sgn⟩ : ∃ sign : Bool, CM.equianharmonic.derivWeierstrassP CM.hexNode =
         (if sign then (1:ℂ) else -1)*Complex.I := by
       rcases CM.hex_torsion.2 with h|h
       · exact ⟨true,by simpa using h⟩
       · exact ⟨false,by simpa using h⟩
     apply (chart_separation_at_height c hex sign ok margins φ p nz H Δ Hmin height
-      (by exact_mod_cast degree) rs data.period (fun _ => sgn) near (by linarith) data.theta dx dy
-      data.sigma_on_disk).le
+      (by exact_mod_cast degree) rs (chart_period_bounds hex).1 (fun _ => sgn) near
+      (by linarith) (chart_theta_le_two hex) dx dy
+      (chart_sigma_on_disk hex)).le
   · have cs : 0<c.slope := by
       simp [DiskCell.valid] at ok
       grind
@@ -153,5 +155,13 @@ theorem separation_of_cell_margins (hex : Bool) (c : DiskCell) (ok : c.valid = t
     exact (div_le_iff₀ (Real.exp_pos _)).mpr (by linarith)
 
 abbrev PrimeEstimate := ∀ n : ℕ, Real.log ((Finset.Icc 1 n).lcm id : ℕ) ≤ (1.03883:ℝ)*n
+
+theorem separation_of_cell_margins (hex : Bool) (c : DiskCell) (ok : c.valid = true)
+    (margins : c.Margins hex) (_data : DiskThetaInput hex)
+    (rs : ∀ n : ℕ, Real.log ((Finset.Icc 1 n).lcm id : ℕ) ≤ (1.03883:ℝ)*n) :
+    DiskRowSeparation c.degreeTriple (!hex)
+      (if hex then thirdXi else quarterXi) (if hex then Real.Gamma (1/3) else Real.Gamma (1/4))
+          :=
+  separation_of_cell_margins_direct hex c ok margins rs
 
 end GammaMeasure

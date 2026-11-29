@@ -374,19 +374,30 @@ DOT_SAGE=$(mktemp -d) sage -python check_disk.py
 The verifier checks all $897$ degree cells in 224-bit directed MPFI intervals, recomputes every disk count and moment by vertical columns, verifies $|\sigma(z_0)|>1$, prints $D,K,U,m,J$, and confirms that $m-1$ fails $\eta_0Dm>J$. The companion check compares both lattice scans against direct enumeration on $62$ disks (including $M=1341, W_0=1877$), checks the product inequalities, and rejects six altered certificates.
 
 \paragraph{Formal verification.}
-In the Lean~4 namespace \texttt{GammaMeasure}, the theorems
-\texttt{quarter\_\allowbreak release\_\allowbreak effective} and \texttt{third\_\allowbreak release\_\allowbreak effective}
-give the strict inequalities of Theorem~\ref{th:main} for $h\ge 10^6$.
-The companion theorems \texttt{quarter\_\allowbreak release\_\allowbreak exponent} and
-\texttt{third\_\allowbreak release\_\allowbreak exponent} prove that for every $\varepsilon>0$ there
-exists $Q$ such that $|\Gamma_*-p/q|>q^{-(J+\varepsilon)}$ for every
-reduced fraction with $q\ge Q$. The proofs take four explicit inputs:
-\texttt{DiskThetaInput} for the chart's sigma--theta and Jacobi product
-formulas, \texttt{PrimeEstimate} for the
-Rosser--Schoenfeld inequality, \texttt{DiazAt} for the application of
-Lemma~\ref{lem:diaz}, and \texttt{DiskCell.Replay} for each specified cell.
-Lean reads the integer rows from the certificate. The 224-bit verifier
-checks the numerical premises for those rows outside Lean.
+There are two Lean~4 bounds at logarithmic height $h\ge10^6$.
+The release theorems \texttt{quarter\_release\_effective} and
+\texttt{third\_release\_effective} give the exponents of Theorem~\ref{th:main};
+their \texttt{release\_exponent} companions give the eventual
+$q^{-(J+\varepsilon)}$ bounds for reduced fractions.
+Their statements take the sigma--theta and Jacobi product identities
+(\texttt{DiskThetaInput}), the prime estimate (\texttt{PrimeEstimate}),
+Díaz's inequality (\texttt{DiazAt}), and \texttt{DiskCell.Replay} for the
+$897$ cells checked by the external 224-bit verifier.
+
+A single disk law gives a second pair of exponents,
+\[
+  909688988913294915201\quad\text{and}\quad486668488680482058001.
+\]
+Lean proves the margins for all degrees in \texttt{uniform\_budgets}. In \texttt{GammaMeasure.UniformLaw}, the theorems
+\texttt{quarter\_not\_liouvilleWith} and \texttt{third\_not\_liouvilleWith}
+exclude every larger exponent in Mathlib's \texttt{LiouvilleWith} predicate.
+Lean identifies the irrationality exponent with the supremum of the
+exponents satisfying that predicate. For the single disk law, Lean bounds the canonical
+sigma product by grouping lattice points into rotation orbits and proves the three-root
+inequality from the integer resultant. The formal Rosser--Schoenfeld estimate supplies
+the prime bound. The table-free theorem \texttt{GammaExponent.main} has no mathematical
+hypotheses. It combines the eventual denominator bound, the supremum over rational
+approximants, and the effective height inequality for both arguments.
 
 \paragraph{AI Assistance.}
 This work was developed with substantial assistance from large language models,

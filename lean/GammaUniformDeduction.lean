@@ -209,32 +209,32 @@ theorem uniform_budgets (hex : Bool) : Budgets hex := by
     unfold NormalizedInput.error at p'
     linarith only [co,hm,p']
 
-theorem quarter_effective_analytic (theta : DiskThetaInput false) (primes : PrimeEstimate)
+theorem quarter_effective_analytic (primes : PrimeEstimate)
     (diaz : DiazAt quarterXi)
-    (p : ℤ) (q : ℕ) (red : p.natAbs.Coprime q) (pos : 0 < q)
+    (p : ℤ) (q : ℕ) (_red : p.natAbs.Coprime q) (pos : 0 < q)
     (high : 1000000 ≤ rationalLogHeight p q) :
     exp (-(909688988913294915201 : ℝ) * rationalLogHeight p q) <
       |(p:ℝ)/q - Real.Gamma (1/4)| :=
-  quarter_effective theta primes diaz (uniform_budgets false) p q red pos high
+  quarter_effective primes diaz (uniform_budgets false) p q pos high
 
-theorem third_effective_analytic (theta : DiskThetaInput true) (primes : PrimeEstimate)
+theorem third_effective_analytic (primes : PrimeEstimate)
     (diaz : DiazAt thirdXi)
-    (p : ℤ) (q : ℕ) (red : p.natAbs.Coprime q) (pos : 0 < q)
+    (p : ℤ) (q : ℕ) (_red : p.natAbs.Coprime q) (pos : 0 < q)
     (high : 1000000 ≤ rationalLogHeight p q) :
     exp (-(486668488680482058001 : ℝ) * rationalLogHeight p q) <
       |(p:ℝ)/q - Real.Gamma (1/3)| :=
-  third_effective theta primes diaz (uniform_budgets true) p q red pos high
+  third_effective primes diaz (uniform_budgets true) p q pos high
 
-theorem quarter_exponent_analytic (theta : DiskThetaInput false) (primes : PrimeEstimate)
+theorem quarter_exponent_analytic (primes : PrimeEstimate)
     (diaz : DiazAt quarterXi) (ε : ℝ) (he : 0 < ε) :
     ∃ Q : ℕ, ∀ q ≥ Q, ∀ a : ℤ, a.natAbs.Coprime q →
       (q:ℝ)^(-((909688988913294915201 : ℝ)+ε)) < |Real.Gamma (1/4)-(a:ℝ)/q| :=
-  quarter_exponent theta primes diaz (uniform_budgets false) ε he
+  quarter_exponent primes diaz (uniform_budgets false) ε he
 
-theorem third_exponent_analytic (theta : DiskThetaInput true) (primes : PrimeEstimate)
+theorem third_exponent_analytic (primes : PrimeEstimate)
     (diaz : DiazAt thirdXi) (ε : ℝ) (he : 0 < ε) :
     ∃ Q : ℕ, ∀ q ≥ Q, ∀ a : ℤ, a.natAbs.Coprime q →
       (q:ℝ)^(-((486668488680482058001 : ℝ)+ε)) < |Real.Gamma (1/3)-(a:ℝ)/q| :=
-  third_exponent theta primes diaz (uniform_budgets true) ε he
+  third_exponent primes diaz (uniform_budgets true) ε he
 
 end GammaMeasure.UniformLaw
