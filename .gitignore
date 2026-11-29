@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/LICENSE
+!/NOTICE
+!/README.md
+!/lean/
+!/paper/
+!/release/
+.lake/
+__pycache__/
+.DS_Store
+*.olean
+*.ilean
+/paper/*
+!/paper/main.tex
+!/paper/main.pdf

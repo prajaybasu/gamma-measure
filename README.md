@@ -1,0 +1,14 @@
+# Irrationality measures for two Gamma values
+
+The paper proves effective bounds for approximating Γ(1/4) and Γ(1/3) by reduced fractions of logarithmic height at least 1,000,000. The corresponding irrationality exponents are at most 701934971139715373915 and 319102607999910413669.
+
+Read the [paper](paper/main.pdf), the [Lean proof and its assumptions](lean/README.md), and the [numerical certificate](release/README.md).
+
+```sh
+(cd lean && lake build)
+cmp lean/disk-certificate.json release/disk-certificate.json
+(cd release && DOT_SAGE=$(mktemp -d) sage -python verify_disk.py)
+(cd release && DOT_SAGE=$(mktemp -d) sage -python check_disk.py)
+```
+
+Original code is distributed under the [MIT License](LICENSE). See [NOTICE](NOTICE) for the upstream Apache-licensed Lean adaptations.

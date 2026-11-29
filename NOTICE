@@ -1,0 +1,21 @@
+Gamma irrationality measures
+Copyright (c) 2026 Prajay Basu
+
+Original contributions are supplied under the MIT License in LICENSE.
+The following adaptations retain the Apache License, Version 2.0. Its
+full text is included at lean/LSG/LICENSE.
+
+Shawn Krisman and contributors, telaviv/waldschmidt-subgroup-theorem
+https://github.com/telaviv/waldschmidt-subgroup-theorem
+Revision e116a28c34810a802868965d00d2ae986fa627e7
+The files under lean/LSG/ and the adaptations in GammaCMPeriods.lean
+and GammaAnalyticRows.lean use this work. Changes include module and
+Mathlib API updates and normalization to full periods.
+
+Bastiaan J Braams, lean-DLMF
+https://github.com/bjbraams/lean-DLMF
+Revision 1585f72ef686b908561923261945614cd174d852
+GammaHexIntegral.lean, GammaHexLattice.lean and GammaHexPeriod.lean
+adapt the equianharmonic period calculation to the full-period API.
+
+Lean and Mathlib dependencies retain their respective licenses.

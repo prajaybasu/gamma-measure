@@ -1,0 +1,213 @@
+name = "gamma_measure"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["GammaMeasure", "AuditAxioms"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "GammaMeasure"
+
+[[lean_lib]]
+name = "AuditAxioms"
+
+[[lean_lib]]
+name = "GammaPlaceHeight"
+
+[[lean_lib]]
+name = "GammaExtrapolation"
+
+[[lean_lib]]
+name = "GammaDiskInterpolation"
+
+[[lean_lib]]
+name = "GammaHexJets"
+
+[[lean_lib]]
+name = "GammaHexHeight"
+
+[[lean_lib]]
+name = "GammaHexGerm"
+
+[[lean_lib]]
+name = "GammaSquareJets"
+
+[[lean_lib]]
+name = "GammaTorsionJets"
+
+[[lean_lib]]
+name = "GammaLocalContact"
+
+[[lean_lib]]
+name = "GammaEllipticContact"
+
+[[lean_lib]]
+name = "GammaCommunityInputs"
+
+[[lean_lib]]
+name = "LSG"
+roots = ["LSG.Weierstrass.Legendre"]
+globs = ["LSG.Weierstrass.*", "LSG.LemniscateIndep.*"]
+
+[[lean_lib]]
+name = "GammaPeriodOrbit"
+
+[[lean_lib]]
+name = "GammaInvariantFactor"
+
+[[lean_lib]]
+name = "GammaPrimitive"
+
+[[lean_lib]]
+name = "GammaFractionLeaf"
+
+[[lean_lib]]
+name = "GammaExtendDeriv"
+
+[[lean_lib]]
+name = "GammaPeriodicField"
+
+[[lean_lib]]
+name = "GammaLeafResultant"
+
+[[lean_lib]]
+name = "GammaHexIntegral"
+
+[[lean_lib]]
+name = "GammaHexLattice"
+
+[[lean_lib]]
+name = "GammaHexPeriod"
+
+[[lean_lib]]
+name = "GammaCMPeriods"
+
+[[lean_lib]]
+name = "GammaTorsionValues"
+
+[[lean_lib]]
+name = "GammaSigmaDuplication"
+
+[[lean_lib]]
+name = "GammaAnalyticRows"
+
+[[lean_lib]]
+name = "GammaShiftedSigma"
+
+[[lean_lib]]
+name = "GammaAnalyticTaylor"
+
+[[lean_lib]]
+name = "GammaCoordinateResultant"
+
+[[lean_lib]]
+name = "GammaConversionEndpoint"
+
+[[lean_lib]]
+name = "GammaFormalContact"
+
+[[lean_lib]]
+name = "GammaChartContact"
+
+[[lean_lib]]
+name = "GammaFullContact"
+
+[[lean_lib]]
+name = "GammaRawRank"
+
+[[lean_lib]]
+name = "GammaAnalyticIdentification"
+
+[[lean_lib]]
+name = "GammaThetaGrowth"
+
+[[lean_lib]]
+name = "GammaChartHeight"
+
+[[lean_lib]]
+name = "GammaDegreeCoverage"
+
+[[lean_lib]]
+name = "GammaRowDimensions"
+
+[[lean_lib]]
+name = "GammaNodeError"
+
+[[lean_lib]]
+name = "GammaRootLattice"
+
+[[lean_lib]]
+name = "GammaFiniteHeight"
+
+[[lean_lib]]
+name = "GammaBasisLattice"
+
+[[lean_lib]]
+name = "GammaRootHeight"
+
+[[lean_lib]]
+name = "GammaOuterGrowth"
+
+[[lean_lib]]
+name = "GammaRowMargins"
+
+[[lean_lib]]
+name = "GammaPivotJets"
+
+[[lean_lib]]
+name = "GammaDiskNodes"
+
+[[lean_lib]]
+name = "GammaRawExtrapolation"
+
+[[lean_lib]]
+name = "GammaAnalyticVector"
+
+[[lean_lib]]
+name = "GammaChartMatrix"
+
+[[lean_lib]]
+name = "GammaLatticePacking"
+
+[[lean_lib]]
+name = "GammaDiskDifferences"
+
+[[lean_lib]]
+name = "GammaDiskOrder"
+
+[[lean_lib]]
+name = "GammaTailIntegral"
+
+[[lean_lib]]
+name = "GammaNeighborSums"
+
+[[lean_lib]]
+name = "GammaDiskCells"
+
+[[lean_lib]]
+name = "GammaPhysicalDeterminant"
+
+[[lean_lib]]
+name = "GammaEntryBudgets"
+
+[[lean_lib]]
+name = "GammaCellSeparation"
+
+[[lean_lib]]
+name = "GammaReplayGeometry"
+
+[[lean_lib]]
+name = "GammaReleaseEndpoint"
+
+[[lean_lib]]
+name = "GammaChartScalars"

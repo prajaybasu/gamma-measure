@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=0.95in,vmargin=0.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Jq}{701\,934\,971\,139\,715\,373\,915}
+\newcommand{\Jt}{319\,102\,607\,999\,910\,413\,669}
+\title{Effective irrationality measures for $\Gamma(1/4)$ and $\Gamma(1/3)$}
+\author{Prajay Basu}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every reduced fraction $p/q$ of natural logarithmic height $h=\log\max(|p|,q)\ge10^6$, we prove explicit lower bounds of the form $|\Gamma-p/q|>\exp(-Jh)$ for $\Gamma(1/4)$ and $\Gamma(1/3)$, with $J<7.02\cdot10^{20}$ and $J<3.20\cdot10^{20}$, respectively (and hence the same upper bounds on their irrationality measures). Following the torsion-point Hermite-interpolation architecture of Niedbala Giraudin, we lower the base-field degree via $2$- and $3$-torsion descent, replace the algebraic-group zero estimate with a direct B\'ezout count on $E\times\mathbb P^1$, replace the general transcendence criterion with a short Gram--Schmidt determinant argument, bound the disk-node interpolation products at a single circle point via arithmetic--geometric means, and sum a single root inequality of Diaz over all irreducible factors. An accompanying integer certificate verified in 224-bit directed interval arithmetic supplies the finite-height constants.
+\end{abstract}
+\noindent\textit{MSC 2020:} 11J82 (Primary); 11J81, 11J89 (Secondary).
+
+\section{The bounds}
+For $p/q$ in lowest terms with $q>0$, put $h(p/q)=\log\max(|p|,q)$. All logarithms are natural. Note that $h(p/q)\ge10^6$ corresponds to $\max(|p|,q)\ge e^{10^6}\approx10^{434\,294}$; nothing is claimed for smaller heights.
+\begin{theorem}\label{th:main}
+Put $J_{1/4}=\Jq$ and $J_{1/3}=\Jt$.
+If $h=h(p/q)\ge10^6$, then
+\[
+ \left|\Gamma(1/4)-p/q\right|>e^{-J_{1/4}h},
+ \qquad
+ \left|\Gamma(1/3)-p/q\right|>e^{-J_{1/3}h}.
+\]
+In particular, for every reduced fraction $p/q$ with $q\ge e^{10^6}$ one has $|\Gamma(1/4)-p/q|>(5q)^{-J_{1/4}}$ and $|\Gamma(1/3)-p/q|>(5q)^{-J_{1/3}}$, and therefore
+\[
+ \mu(\Gamma(1/4))\le J_{1/4},\qquad \mu(\Gamma(1/3))\le J_{1/3}.
+\]
+\end{theorem}
+
+The first explicit bounds, $\mu(\Gamma(1/4))\le10^{143}$ (for $h\ge10^{75}$) and $\mu(\Gamma(1/3))\le10^{151}$ (for $h\ge10^{79}$), are due to Bruiltet~\cite{Bru}, building on Chudnovsky's elliptic-period method~\cite{Chu} and Philippon's transcendence criterion~\cite{Phi97,Phi99}. Recently, Niedbala Giraudin~\cite{Gir} reported $\mu(\Gamma(1/4))\le3.24\cdot10^{26}$ (for $h\ge5.4\cdot10^7$) and $\mu(\Gamma(1/3))\le1.74\cdot10^{26}$ (for $h\ge4.7\cdot10^7$). Theorem~\ref{th:main} sharpens these exponents by factors exceeding $4.6\cdot10^5$ and $5.4\cdot10^5$, respectively, while lowering the explicit height threshold to $10^6$.
+
+We follow the architecture of Niedbala Giraudin~\cite{Gir}---specifically, Taylor jets at torsion points (including the $3$-torsion point $(2\omega+\omega_2)/3$ and its $|\sigma(z_0)|=e^{\pi\sqrt3/9}$), lattice-disk interpolation nodes, Hermite interpolation with the Blaschke factor $r(z-y)/(r^2-\bar yz)$ and lattice-rearrangement lower bound $L=\sum\log d_i$, the real Dirichlet box, the scaling $t=mh$ with chart degrees $c\in\{4,3\}$, and interval-verified geometric degree cells---and introduce five refinements:
+\begin{enumerate}
+\item \emph{Field descent to $\Q(\alpha)$:} using a rational $2$-torsion point for $\Gamma(1/4)$ (instead of $4$-torsion) and dividing the vertical coordinate by~$\ii$ on both curves moves all jet columns from $\Q(\ii,\alpha)$ into $\Q(\alpha)$, halving the base-field degree from $2d$ to~$d$ (Section~\ref{sec:local}).
+\item \emph{Direct B\'ezout rank bound:} an intersection count on $E\times\mathbb P^1$ yields $MT>4ab+3b$, sharpening Philippon's Theorem~9~\cite{Phi96} ($96ab$, used in~\cite{Bru,Gir}) by a factor of~$24$ and Philibert's Lemma~6~\cite{Phil} ($12ab+3Ma+9b$) by a factor of~$3$ (Lemma~\ref{lem:rank}).
+\item \emph{Self-contained determinant extrapolation:} a short Gram--Schmidt and product-formula argument replaces Philippon's Theorem~1~\cite{Phi97} directly (Lemma~\ref{lem:det}).
+\item \emph{Single-point AM--GM disk interpolation:} bounding the product of all distances at one point on each circle from the exact count, centroid, and second moment of disk nodes avoids factor-by-factor worst-case inflation and grid discretization (Lemma~\ref{lem:hermite}).
+\item \emph{Summed $s=3$ Diaz conversion:} summing Diaz's root inequality~\cite{Dia,Bru} at $s=3$ directly over all positive-weight irreducible factors replaces Laurent--Roy splitting, the coprime resultant branch, and the $2$-dimensional factor grid (Section~\ref{sec:conv}).
+\end{enumerate}
+
+\paragraph{Classical inputs and conventions.}
+Write $\Gamma_*=\Gamma(1/4)$ or $\Gamma(1/3)$ according to the column below. Write $x=\wp(z)$, $y=\wp'(z)$, $y^2=4x^3-g_2x-g_3$, and $\Lambda=\Z\omega+\Z\omega_2$ with $\omega>0$. Set $\rho=e^{2\pi\ii/3}$ and $v_\Lambda=\Im(\omega_2/\omega)$.
+\[
+\begin{array}{c|cc}
+ &\text{square}&\text{hexagonal}\\ \hline
+ (g_2,g_3)&(4,0)&(0,1)\\
+ \omega &\Gamma_*^2/\sqrt{8\pi}&\Gamma_*^3/(2\pi)\\
+ \omega_2/\omega &\ii&\rho\\
+ \eta_2/\eta_1 &-\ii&\bar\rho\\
+ z_0 &\omega/2 &(2\omega+\omega_2)/3\\
+ (x(z_0),y(z_0)) &(1,0)&(0,\pm\ii)
+\end{array}
+\]
+We use the classical CM period evaluations in this normalization~\cite{Bru,Gir}, Legendre's identity $\eta_1\omega_2-\eta_2\omega=2\pi\ii$, the theta product for $\sigma$, and the Weierstrass addition and duplication identities~\cite[\S\S23.2, 23.10]{DLMF} (note that DLMF uses half-periods $\omega_1,\omega_3$, so Legendre's relation reads $\eta_1\omega_3-\eta_3\omega_1=\pi\ii/2$ there, equivalent to $2\pi\ii$ for full periods). On the hexagonal lattice $(1-\rho)z_0=\omega$, so periodicity and $\wp(\rho z)=\rho^{-2}\wp(z)$ give $\wp(z_0)=0$. Here $\zeta=\sigma'/\sigma$, $\zeta'=-\wp$, and $\eta_j$ is the increment of $\zeta$ along the full period $\omega_j$ ($\omega_1=\omega$); in particular $\eta_s=\pi\bar s/(v_\Lambda\omega^2)$ for $s\in\Lambda$.
+The external arithmetic estimates are the Chebyshev bound of Rosser and Schoenfeld~\cite[Theorem~12]{RS} and Diaz's root inequality~\cite[Lemma~3]{Dia} (in the form~\cite[Proposition~6]{Bru}). We derive below the sigma bounds, including $|\sigma(z_0)|>1$, from the stated identities. The finite inequalities checked by directed interval arithmetic are specified in Section~\ref{sec:cells}.
+
+The target for simultaneous approximation is
+$\theta=(\pi/\omega,\eta_1/\omega)$. For a pair $\alpha=(\alpha_1,\alpha_2)$ of algebraic numbers in a chosen complex embedding put $\delta=\|\theta-\alpha\|_\infty$. We use the absolute logarithmic affine height
+\[
+ h_{\rm aff}(w)=[K:\Q]^{-1}\sum_{\nu} [K_\nu:\Q_\nu]\log\max(1,\|w\|_\nu)
+\]
+on vectors over a number field $K$, with the local sup norm and the usual absolute values. The same convention applies to $\alpha$ and to columns of Taylor coefficients.
+
+\section{The rank supplied by parallel translates}
+Fix $M$ distinct constants $c_1,\dots,c_M$. At $z_0$ consider the germs of
+$(x(z),Y_k(z))$, where $Y_k'=-x-\alpha_2$ and $Y_k(z_0)=c_k$.
+For bidegree at most $(a,b)$ the jet matrix has $(a+1)(b+1)$ rows, one for each monomial $X^iY^j$, and a column for each germ and each Taylor order $0,\ldots,T-1$. All jets are normalized Taylor coefficients, so the derivative of order $t$ is divided by $t!$.
+\begin{lemma}\label{lem:rank}
+Write $\nu=\ord_{z_0}(x-x(z_0))$. If a nonzero polynomial of bidegree at most $(a,b)$ vanishes to order at least $T$ on each germ, then
+\[
+ MT\le a\max(\nu M,4b)+3b .
+\]
+In particular, for $M\le b$ and $\nu\le2$, full row rank follows from $MT>4ab+3b$.
+\end{lemma}
+\begin{proof}
+A branch of a leaf has vertical coordinate $\zeta(z)-\alpha_2 z+C$.
+By Legendre's identity, at least one period translates this coordinate by a nonzero constant; its integer multiples give infinitely many values in a single generic fibre over~$E$. Thus no algebraic curve dominating $E$ in $E\times\mathbb A^1$ is invariant under the leaf derivation $D=y\partial_X-(x+\alpha_2)\partial_Y$.
+
+Factor a nonzero polynomial $P\in\C[X,Y]$ as $P_0(X)\prod_j Q_j(X,Y)^{e_j}$ with distinct nonvertical irreducible factors $Q_j$ of bidegrees $(a_j,b_j)$, $b_j>0$, and put $a_0=\deg P_0$. On $E\times\mathbb P^1$ the sections $Q_j$ and $DQ_j=y(Q_j)_X-(x+\alpha_2)(Q_j)_Y$ have bidegrees $(2a_j,b_j)$ and $(2a_j+2,b_j)$, where the first entry is degree on~$E$ (since $x,y$ have pole orders two and three at~$O$). By the exact polynomial degrees, $Q_j=0$ has no component at infinity on either factor, and by primitivity it has no finite vertical component; its pullback to $E\times\mathbb P^1$ is generically reduced by separability in characteristic zero. A common component of $Q_j$ and $DQ_j$ would therefore be an invariant curve, which is impossible. B\'ezout's theorem on $E\times\mathbb P^1$ bounds the sum of local intersection lengths of $Q_j$ and $DQ_j$ by $(2a_j)b_j+(2a_j+2)b_j=4a_jb_j+2b_j$.
+
+Along any germ $k$, the chain rule gives $(DQ_j)|_{\rm leaf}=\frac{d}{dz}(Q_j|_{\rm leaf})$. Hence if $Q_j$ vanishes to order $l_k\ge1$ along germ $k$, then $DQ_j$ vanishes there to order at least $l_k-1$. Since the base supplies a local parameter $z-z_0$ at $z_0$ (including at two-torsion), restriction to the leaf maps the completed local intersection ring onto $\C[[z-z_0]]/((z-z_0)^{l_k-1})$, so the local intersection length at $(x(z_0),c_k)$ is at least $l_k-1$. Moreover, specializing at $X=x(z_0)$ gives a nonzero polynomial in~$Y$ of degree at most $b_j$, so at most $\min(M,b_j)$ germs meet $Q_j=0$. Summing over the germs meeting $Q_j$ gives
+\[
+ \sum_k l_k \le 4a_jb_j+2b_j+\min(M,b_j)\le 4a_jb_j+3b_j.
+\]
+Weighting by $e_j$, adding the vertical contact $\nu M a_0$ of $P_0(X)$, and using $\sum e_ja_j\le a-a_0$, $\sum e_jb_j\le b$, and $\sum e_ja_jb_j\le(a-a_0)b$ gives
+\[
+ MT \le \nu M a_0 + \sum_j e_j(4a_jb_j+3b_j)
+    \le \nu M a_0 + 4(a-a_0)b + 3b
+    \le a\max(\nu M,4b)+3b. \qedhere
+\]
+\end{proof}
+\begin{remark}
+Philibert's zero estimate for shifted elliptic germs~\cite[\S4, Lemma~6, p.~102]{Phil} allows different base points and gives $\sum l_k\le12ab+3Ma+9b$; Lemma~\ref{lem:rank} exploits the common base point $z_0$ to cut the leading constant by~$3$. The $3b$ term is sharp: in the square case with $a=0$ and $\alpha_2=-x(z_0)=-1$, each centered $Y_k-c_k$ has order~$3$, so $\prod_{k=1}^M(Y-c_k)^{b/M}$ attains $MT=3b$. When $M>b$, Vandermonde inversion on any $b+1$ germs directly yields the exact full-rank threshold $T>\nu a$, attained by $(X-x(z_0))^a$.
+\end{remark}
+
+\section{Algebraic jets at torsion points}\label{sec:local}
+Set $B=\pi/(2v_\Lambda\omega^2)$ and $W(R)=8\exp(B(R+1)^2)$. Take $a\ge0$, $b\ge1$ integral, let $M\ge3$ be odd, and put $K_0=M+4$. Nodes have the form $z_s=z_0+s$ with $s=j\omega+n\omega_2$, $|n|\le(M-1)/2$, and $j\in\Z$. Use the rescaled vertical coordinate $Z=(\zeta(z)-\theta_2 z)/\ii$. Its value at $z_s$ equals $-2(n+\kappa)\theta_1$, with $\kappa=0$ (square) or $1/3$ (hexagonal). Indeed $\zeta(\omega/2)=\eta_1/2$; in the hexagonal case duplication gives $\zeta(2z_0)=2\zeta(z_0)$ since $\wp''(z_0)=0$, hence $3\zeta(z_0)=2\eta_1+\eta_2$, and Legendre's identity supplies the increment on each row. For general $\alpha=(\alpha_1,\alpha_2)$, replace the row value by $-2(n+\kappa)\alpha_1$ and use $dZ=-(x+\alpha_2)\,dz/\ii$.
+
+\begin{lemma}\label{lem:local}
+There is a local coordinate $v$ at $z_0$, with $|v'(z_0)|=1$, in which the coefficient columns $w_{n,t}$ of the monomials $x^iZ^j$, $0\le i\le a$, $0\le j\le b$, belong to $\Q(\alpha_1,\alpha_2)$. Whenever $\alpha_1\ne0$, the matrix of columns $w_{n,t}$ ($|n|\le(M-1)/2$, $0\le t<T$) has the same rank as the $z$-jet matrix of Lemma~\ref{lem:rank}. Put $X_*=5/4$ in the square case and $X_*=1$ in the hexagonal case. For $H\ge h_{\rm aff}(\alpha)$,
+\[
+ h_{\rm aff}(w_{n,t})\le t\ell+a\log X_*+b(H+\log(3K_0)),\qquad
+ \ell=\log4+1.03883(1+\log b).
+\]
+At the chosen embedding, if $\|\alpha\|_\infty\le4$, the column log sup norm is at most $t\log4+a\log X_*+b\log(4K_0)$.
+\end{lemma}
+\begin{proof}
+In the square case set $u=y/4=\ii v$ and $x=1+2V$. The curve equation and its derivative give
+\[
+ V(1+V)(1+2V)=u^2,\qquad dz/du=(1+6V+6V^2)^{-1}.
+\]
+Both $V$ and $dz/du$ are integral series in $u^2$. For $|u|\le1/4$, Rouch\'e on $|V|=1/8$ puts the branch inside that circle, giving $|x|\le5/4$ and $|dz/du|\le32/5$. The substitution $u=\ii v$ makes $x$ integral in $v$, and $dZ/dv=-(x+\alpha_2)\,dz/du$ has integral polynomial coefficients in $\alpha_2$ before integration. For $|u|\le1/8$, the same argument on $|V|=1/32$ gives $|dz/du-1|<1/4$.
+
+In the hexagonal case take $v=x$. Then
+\[
+ dz/dv=(\pm\ii)^{-1}\sum_{k\ge0}\binom{2k}{k}v^{3k},
+\]
+with convergence radius $4^{-1/3}$. Again $dZ/dv$ has integral polynomial coefficients. On $|v|\le1/4$ we have $|dz/dv|<2$, and on $|v|\le1/8$ its ratio to the derivative at zero differs from~$1$ by less than~$1/4$. In both cases integration and Rouch\'e on $|v|=1/8$ give $|v(z_0+\zeta_1)|\le1/8$ for $|\zeta_1|\le1/16$. Since $\wp$ and $\wp'$ are periodic, the local coordinate is identical after translation to any node.
+
+For the rank comparison with Lemma~\ref{lem:rank}, substituting $Y=\ii Z$ rescales each monomial row by $\ii^j\ne0$, while the coordinate change $z\mapsto v$ acts on the Taylor columns of each germ by an invertible lower-triangular matrix with nonzero diagonal entries $(v'(z_0))^t$. The shifted germ constants $c_n=-2\ii(n+\kappa)\alpha_1$ are pairwise distinct if and only if $\alpha_1\ne0$.
+
+On $|v|\le1/4$, integration from the row value gives $|Z|\le K_0\max(1,\|\alpha\|_\infty)$: the integral contributes at most $(1/4)(5/4+1)(32/5)=18/5$ in the square case and $(1/4)(1+1)2=1$ in the hexagonal case. By linearity in $\alpha$, the same bound with $K_0\delta$ holds for the difference of two such germs at distance $\delta$. Cauchy's inequality now gives the archimedean estimates.
+
+At finite places a common denominator for the parameter polynomials in the $t$th column divides
+\[
+ 3^b\prod_{j=1}^b\operatorname{lcm}(1,\ldots,\lfloor t/j\rfloor),
+\]
+where an empty lcm is~$1$. Indeed, the only series denominators are indices of integration and the possible row denominator~$3$; among at most $b$ positive indices summing to at most~$t$, at most $\min(b,\lfloor t/p^e\rfloor)$ are divisible by $p^e$, and the displayed product supplies that many factors at each level~$e$. The parameter degree is at most~$b$. Summing the local bounds and using $\psi(s)\le1.03883s$~\cite[Theorem~12]{RS} with $\sum_{j\le b}1/j\le1+\log b$ proves the lemma.
+\end{proof}
+
+\paragraph{The sigma factor.}
+We use $|\sigma(z)|\le8e^{B|z|^2}$ and $|\sigma(z_s)|>1$ at every node $z_s$.
+For the first bound put $q_0=e^{-\pi v_\Lambda}$. In
+\[
+ \sigma(z)=(\omega/\pi)e^{Bz^2}\theta_1(\pi z/\omega)/\theta_1'(0),
+\]
+the nome of $\theta_1$ has modulus $q_0$. Completing the square in its bilateral series yields a factor $e^{2B(\Im z)^2}$ and a translated Gaussian sum bounded by $2\sum_{n\ge0}q_0^{n^2}\le2/(1-q_0)<3$. The derivative product has modulus at least $2q_0^{1/4}(1-3q_0^2/(1-q_0^2))>1/2$. These two numerical inequalities and $6\omega/\pi<8$ are verified by directed intervals.
+
+Quasi-periodicity gives $|\sigma(z_0+s)/\sigma(z_0)|=\exp(B(|z_0+s|^2-|z_0|^2))$ via $\eta_s=2B\bar s$. For $s=j\omega+n\omega_2$ the difference of squares divided by $\omega^2$ is $j^2+j+n^2$ or $j^2-jn+n^2+j$, both nonnegative on $\Z^2$ (complete the square in~$n$ and check $j=-1,0,1$). At the square half-period the theta product gives
+\[
+ |\sigma(z_0)|=(\omega/\pi)e^{\pi/8}
+ \prod_{n\ge1}\left(\frac{1+x_0^n}{1-x_0^n}\right)^2,\qquad x_0=e^{-2\pi},
+\]
+whose log tail after $n=16$ lies in $[0,\,4x_0^{17}/((1-x_0)(1-x_0^{17}))]$. On the hexagonal lattice, $2z_0=-z_0+3z_0$ and $|\wp'(z_0)|=1$, so duplication gives $|\sigma(2z_0)|=|\sigma(z_0)|^4$ and translation gives $|\sigma(z_0)|=\exp(\pi/(3\sqrt3))$. Directed intervals certify $|\sigma(z_0)|>1$ on both lattices.
+
+\paragraph{The analytic jets.}
+Put $e=2a+b$. Our entire vector $\mathbf F$ has entries $\sigma^e x^i Z^j$ at the true parameters $\theta$. The identities $\sigma^2x=(\sigma')^2-\sigma\sigma''$ and $\ii\sigma Z=\sigma'-\theta_2z\sigma$, together with Cauchy's bounds on a unit circle, give
+\begin{equation}\label{eq:outer}
+ \max_{|z|\le R}\|\mathbf F(z)\|_\infty\le W(R)^e3^a(1+2R)^b ,
+\end{equation}
+since $|\theta_2|<2$. Write $\mathbf F^{[t]}(z_s)$ for the normalized analytic jet. At a node $|z_s|\le R_0-1$, it differs from $\sum_{l=0}^t\lambda_{t,l}w_{n,l}$ by at most $\delta E(t)$ entrywise, where
+\begin{align}
+ \lambda_{t,l}&=[\zeta_1^t]\,\sigma(z_s+\zeta_1)^e v(z_s+\zeta_1)^l,\qquad |\lambda_{t,t}|\ge1,\notag\\
+ E(t)&=(8/7)\,64^t W(R_0)^e X_*^a b(4K_0)^b. \label{eq:error}
+\end{align}
+Here $v$ is centered at $z_s$. Indeed $|\lambda_{t,l}|\le16^t W(R_0)^e8^{-l}$ by Lemma~\ref{lem:local}. For both parameter sup norms at most~$4$, the difference of the $l$th raw coefficients is at most $4^l X_*^a b(4K_0)^b\delta$ by the difference of powers on $|v|=1/4$. Bounding $4^l$ by $4^t$ and summing $8^{-l}$ proves~\eqref{eq:error}.
+
+\section{Extrapolation by a determinant}
+Let $L=(a+1)(b+1)$ and suppose the algebraic columns of orders $<T$ have rank~$L$. Through order~$t$ let $\Phi_t$ bound their affine heights. Choose $t_0<T$ with $Mt_0<L$, and let $\rho_0$ bound their log sup norm at the chosen embedding through order $t_0-1$. Suppose every scalar entire function $G$ obeys the interpolation estimate
+\begin{equation}\label{eq:interp}
+ \|G\|_{R_0}\le e^{-g t_0}\|G\|_{R_1}
+        +G_0\max_{z_s,\,l<t_0}|G^{[l]}(z_s)|,
+ \qquad \|G\|_R=\max_{|z|\le R}|G(z)|,
+\end{equation}
+where the maximum runs over all chosen nodes, with $|z_s|+1\le R_0<R_1$.
+
+\begin{lemma}\label{lem:det}
+Suppose the columns belong to a field of degree at most $d$. Write $q_*=Mt_0/(L-Mt_0)$ and let $M_1$ be the right side of~\eqref{eq:outer} at $R_1$. Then
+\[
+ e^{-gt_0}M_1+\delta\{G_0E(t_0)+E(T)\}\ \ge\ e^{-P_0},
+ \qquad
+ P_0=d(\Phi_T+q_*\Phi_{t_0})+q_*\rho_0+
+        (1+q_*)\tfrac{d+1}{2}\log L ,
+\]
+for the nonnegative budgets of Lemma~\ref{lem:local}.
+\end{lemma}
+\begin{proof}
+Let $r_0\le Mt_0$ be the rank of the columns of order $<t_0$ and choose $r_0$ of them spanning that subspace; extend greedily to a basis of $\C^L$ in order of increasing Taylor index, and let $\Delta$ be its determinant. The product formula, Hadamard's inequality at the other archimedean places, and the ultrametric inequality at the finite places give
+\[
+ \log|\Delta|\ge-d\{r_0\Phi_{t_0}+(L-r_0)\Phi_T\}-(d/2)L\log L,
+\]
+since dividing by the distinguished local degree ($1$ or $2$) can only improve the lower bound. The first $r_0$ Gram--Schmidt lengths are at most $\sqrt L\,e^{\rho_0}$. For each later basis column, choose a unit linear functional annihilating the preceding span and attaining the projected length on that column. Applied to $\mathbf F$, its initial jets at every node have modulus at most $\sqrt L\,\delta E(t_0)$ by~\eqref{eq:error} (because all columns of order $<t_0$ lie in the initial span), and its outer norm is at most $\sqrt L\,M_1$. Cauchy's estimate on the unit circle around the new node and~\eqref{eq:interp} bound its new jet. All lower columns in~\eqref{eq:error} belong to the preceding span, and $|\lambda_{t,t}|\ge1$, so the new projected length is at most $\sqrt L$ times the left side of the assertion. Multiplying all $L$ lengths, comparing with the lower bound, and dividing by $L-r_0$ (using $r_0/(L-r_0)\le q_*$) completes the proof.
+\end{proof}
+
+\section{Interpolation on disk nodes}
+Choose odd integers $3\le M\le W_0$ (both odd), and write $r_*=\omega W_0/2$. Take all nodes on the $M$ rows of Section~\ref{sec:local} inside the closed disk of radius~$r_*$. The nearest hexagonal abscissa on a row has modulus at most $\omega/2$, and the ordinate has modulus at most $\sqrt3\,\omega(3M-1)/12$; in the square case the bounds are $\omega/2$ and $\omega(M-1)/2$. Squaring shows that every row meets the disk. Put $R_0=r_*+\omega$ and $R_1=\lambda R_0$ with $\lambda>1$. The verified inequality $\omega>2$ leaves room for every unit circle used above.
+
+Let $N$ be the number of nodes, $\mu_1=|\sum z_s|/N$, and $\mu_2=\sum|z_s|^2/N$, summing over the disk nodes. Write $V(R)=R^2+\mu_2+2R\mu_1$. For the first $N-1$ nonzero lengths $d_i$ in $\omega^{-1}\Lambda$ in increasing order with multiplicity, set
+\[
+ L_*=(N-1)\log\omega+\sum_{i=1}^{N-1}\log d_i,\qquad
+ S_j=\sum_{i=1}^{N-1} d_i^{-j}\quad(j=1,2).
+\]
+Define $v_*=R_0/R_1^2$ and
+\begin{align}
+ g&=N\left(\log\frac{R_1}{\sqrt{V(R_0)}}-v_*\mu_1-
+             \frac{v_*^2 \mu_2}{2(1-v_*r_*)}\right),\label{eq:gain}\\
+ X(R)&=\frac{N-1}{2}\log\frac{NV(R)}{N-1}+\log(R+r_*)-L_*.\label{eq:card}
+\end{align}
+
+\begin{lemma}\label{lem:hermite}
+Inequality~\eqref{eq:interp} holds with $g$ as in~\eqref{eq:gain} and
+\[
+ \log G_0=t_0\{\max(X(R_0),X(R_1)-g)+S_1/2+S_2/4\}
+              +\log(2Nt_0^2).
+\]
+\end{lemma}
+\begin{proof}
+For any $z$ with $|z|=R$, expanding the square gives $\sum_{z_s}|z-z_s|^2\le NV(R)$. Consider the Blaschke product $B_1(z)=\prod_{z_s} R_1(z-z_s)/(R_1^2-\bar z_s z)$. On $|z|=R_0$, the geometric mean of $|z-z_s|$ is at most $\sqrt{V(R_0)}$ by AM--GM. In the denominator, $\log|1-w|\ge-\Re w-|w|^2/(2(1-|w|))$ at $w=\bar z_s z/R_1^2$ (with $|w|\le v_*r_*<1$) averages to at least $-v_*\mu_1-v_*^2\mu_2/(2(1-v_*r_*))$, giving $\log|B_1(z)|\le-g$ at one common point $z$ on $|z|=R_0$.
+
+For a fixed node $w_0$, let $A_{w_0}(z)=\prod_{z_s\ne w_0}(z-z_s)/(w_0-z_s)$. By rearrangement of the $N-1$ distinct nonzero lattice vectors $w_0-z_s$, the denominator has log modulus at least $L_*$. Omitting $|z-w_0|^2$ before applying AM--GM gives $\log|A_{w_0}(z)|\le X(R)-\log(R+r_*)$. On $|\zeta_1|=1$, the $i$th smallest distance $|w_0-z_s|$ ($z_s\ne w_0$) is at least $\omega d_i\ge\omega>2$, so $|\zeta_1/(w_0-z_s)|\le(\omega d_i)^{-1}<(2d_i)^{-1}\le1/2$ and $\sum_{z_s\ne w_0}|w_0-z_s|^{-j}\le\omega^{-j}S_j$ for $j=1,2$. Applying $-\log(1-s)\le s+s^2$ ($0\le s\le1/2$) gives
+\[
+ \log|A_{w_0}(w_0+\zeta_1)^{-t_0}|\le t_0(S_1/2+S_2/4).
+\]
+Cauchy's estimate bounds every Taylor coefficient of $A_{w_0}(w_0+\zeta_1)^{-t_0}$ by the exponential on the right. The Hermite cardinal polynomial for the normalized jet $(w_0,t)$, $t<t_0$, is
+\[
+ A_{w_0}(z)^{t_0}(z-w_0)^t
+ \sum_{l<t_0-t}[\zeta_1^l]\,A_{w_0}(w_0+\zeta_1)^{-t_0}\,(z-w_0)^l .
+\]
+Its jet equals $(z-w_0)^t\pmod{(z-w_0)^{t_0}}$ at $w_0$ and vanishes to order $t_0$ at all other nodes. On $|z|=R$, the factor $|z-w_0|^{t+l}$ with $t+l<t_0$ is bounded by $(R+r_*)^{t_0}$. For the Hermite interpolant $H_G$ of $G$, the quotient $(G-H_G)/B_1^{t_0}$ is analytic on $|z|\le R_1$ with $|B_1|=1$ on $|z|=R_1$, so the maximum principle yields~\eqref{eq:interp} with at most $Nt_0^2$ terms on each circle.
+\end{proof}
+
+\paragraph{Counting and bounding the tails.}
+In units of $\omega/6$, square nodes have coordinates $(6j+3,6n)$ and hexagonal nodes have coordinates $(6j-3n+3,\sqrt3(3n+1))$, with radius $3W_0$. The generator scans horizontal rows; the independent verifier scans vertical columns of abscissa $3s$, with $s$ odd and $s^2+4n^2\le W_0^2$ (square) or $s+n$ odd and $(3n+1)^2\le3(W_0^2-s^2)$ (hexagonal), under the same row cutoff $|n|\le(M-1)/2$. Summing exact integer counts, ordinates, and squared radii yields $N,\mu_1,\mu_2$ (the horizontal centroid vanishes by symmetry).
+
+For $L_*$ and $S_1,S_2$, we enumerate all nonzero squared lengths $\le64$ of $j^2+n^2$ or $j^2-jn+n^2$ inside $|j|,|n|\le16$. If $n_0$ is the prefix length, then for $i>n_0$,
+\[
+ d_i\ge \varphi(i)=\max\{8,\sqrt{v_\Lambda(i+1)/\pi}-9/10\},
+\]
+because the $i+1$ centered fundamental cells of the origin and first $i$ lattice vectors lie inside the disk of radius $d_i+9/10$ (both half-diagonals are at most $\sqrt3/2<9/10$). For $N-1>n_0$, monotonicity on each forward unit interval gives $\sum_{i=n_0+1}^{N-1}\log d_i\ge\int_{n_0}^{N-1}\log\varphi(s)\,ds$ and $\sum_{i=n_0+1}^{N-1}d_i^{-j}\le\int_{n_0}^{N-1}\varphi(s)^{-j}\,ds$; shorter prefixes use exact sublists. Splitting at $\varphi=8$ yields elementary antiderivatives in $s'=\sqrt{v_\Lambda(s+1)/\pi}-9/10$.
+
+\section{A finite certificate for simultaneous approximation}\label{sec:cells}
+A certificate row records an inclusive degree interval $[l,d]$, odd integers $3\le M\le W_0$, an integer $b\ge M$, rationals $r_L,\lambda>1$ with denominator~$10$, an integer $\tau\ge1$, a separation slope $S$, and the three exact disk counts. Fix $H_0=10^6$. For $H\ge H_0$ set
+\begin{equation}\label{eq:choice}
+ t_0=\lceil\tau H\rceil,\qquad
+ a=\left\lceil\frac{r_LMt_0}{b+1}\right\rceil,\qquad
+ T=\left\lfloor\frac{4ab+3b}{M}\right\rfloor+1.
+\end{equation}
+Since $b\ge M$, we have $L=(a+1)(b+1)>r_LMt_0$ and $T>t_0$, and Lemmas~\ref{lem:rank} and~\ref{lem:local} supply full rank whenever $\alpha_1\ne0$.
+
+\begin{proposition}\label{prop:sep}
+For each reported row, every $\alpha=(\alpha_1,\alpha_2)$ with $[\Q(\alpha_1,\alpha_2):\Q]\le d$ satisfies
+\[
+ \|\theta-\alpha\|_\infty>e^{-SH}\qquad
+ (H\ge\max\{H_0,h_{\rm aff}(\alpha)\}).
+\]
+With $D$ the largest covered degree and $K=\max_{[l,d]}\lceil S/l\rceil$, the two certificates give
+\[
+\begin{array}{lrrr}
+ &D&K&\text{rows}\\ \hline
+ \text{square}&51\,798\,194\,527&3\,269\,750\,364&454\\
+ \text{hexagonal}&30\,285\,331\,547&2\,547\,390\,562&443
+\end{array}
+\]
+with consecutive coverage starting at degree~$1$.
+\end{proposition}
+\begin{proof}
+Suppose $\delta\le e^{-SH}$. The verified interval bounds $1/2<\pi/\omega<2$ and $\pi/(v_\Lambda\omega^2)<2$ imply $\alpha_1\ne0$ and $\|\alpha\|_\infty<4$. Set
+\[
+ t_{\min}=\tau H_0,\quad \bar a=\frac{r_LM}{b+1}+\frac1{t_{\min}},\quad
+ \bar T=\frac{4\bar ab+3b/t_{\min}}{M}+\frac1{t_{\min}},\quad Q_0=\frac1{r_L-1}.
+\]
+Then $t_0\ge t_{\min}$, $a/t_0\le\bar a$, $T/t_0\le\bar T$, $q_*\le Q_0$, and $t_0/H\le\tau+1/H_0$. Define
+\begin{align*}
+ \mathcal H(z)&=z\ell+\bar a\log X_*+b/\tau+b\log(3K_0)/t_{\min},\\
+ \mathcal I&=\log4+\bar a\log X_*+b\log(4K_0)/t_{\min},\\
+ \mathcal P&=d\{\mathcal H(\bar T)+Q_0\mathcal H(1)\}+Q_0\mathcal I+
+ (1+Q_0)\frac{d+1}{2t_{\min}}\log((\bar at_{\min}+1)(b+1)).
+\end{align*}
+These bound the normalized height, initial norm, and determinant costs, so $P_0/t_0\le\mathcal P$, using $H/t_0\le1/\tau$ and monotonicity of $\log((\bar as+1)(b+1))/s$ for $s\ge t_{\min}$ (checked via $(\bar at_{\min}+1)(b+1)>8$).
+
+Set $w(R)=(2\bar a+b/t_{\min})\log W(R)$ and put
+\begin{align*}
+ \mathcal O&=w(R_1)+\bar a\log3+(b/t_{\min})\log(1+2R_1),\\
+ \mathcal V(z)&=w(R_0)+\bar a\log X_*+z\log64+
+ [\log(8/7)+\log b+b\log(4K_0)]/t_{\min},\\
+ \mathcal G&=\max(X(R_0),X(R_1)-g)+S_1/2+S_2/4+\log(2Nt_{\min}^2)/t_{\min}.
+\end{align*}
+After dividing by $t_0$, the outer log norm is at most $\mathcal O$ by~\eqref{eq:outer}, the error multipliers are at most $\mathcal V(1)$ and $\mathcal V(\bar T)$ by~\eqref{eq:error}, and $\log G_0/t_0\le\mathcal G$ by Lemma~\ref{lem:hermite} (using $t_{\min}>10$). On every row the verifier checks strictly that
+\begin{align}
+ g&>\mathcal P+\mathcal O+\log(3)/t_{\min},\notag\\
+ S/(\tau+1/H_0)&>\mathcal P+\max\{\mathcal G+\mathcal V(1),\mathcal V(\bar T)\}+\log(3)/t_{\min}.\label{eq:cells}
+\end{align}
+Hence each of the three summands on the left of Lemma~\ref{lem:det} is strictly less than $e^{-P_0}/3$, a contradiction. For any prescribed degree $d_0\le D$, applying the row $[l,d]$ containing $d_0$ gives $S\le Kl\le Kd_0$ even if $[\Q(\alpha_1,\alpha_2):\Q]<d_0$.
+\end{proof}
+
+\section{From separation to the irrationality exponent}\label{sec:conv}
+\paragraph{The two charts.}
+Let $c=4$ (square) or $c=3$ (hexagonal), with $\xi$ and polynomial map $\Psi$ given by
+\[
+\begin{array}{c|cc}
+ &\xi&\Psi(s_1,s_2)\\ \hline
+ \text{square}&\sqrt{2\pi}/\Gamma_*&(s_1^3s_2,\,2s_1^4)\\
+ \text{hexagonal}&\sqrt3\,\pi/\Gamma_*^2&(2s_1^2s_2/3,\,8s_1^3/9).
+\end{array}
+\]
+The period identities give $\Psi(\xi,\Gamma_*)=\theta$, and the verifier checks $0<\xi<1$ and $\Gamma_*<4$. For an algebraic number $\gamma$ of degree $d_0$ whose minimal primitive polynomial has Mahler measure $e^{t_\gamma}$, its absolute height is $t_\gamma/d_0$, and place-by-place evaluation gives
+\[
+ h_{\rm aff}(\Psi(\gamma,p/q))\le h+c\,t_\gamma/d_0+10
+\]
+(the coefficient cost is at most $\log2$ in the square case and $\log9$ in the hexagonal case). Whenever $|\gamma-\xi|\le1$ and $|p/q-\Gamma_*|\le1$, we have $|\gamma|\le2$ and $|p/q|<5$, and factoring $s_1^j-\xi^j$ yields
+\begin{equation}\label{eq:chart}
+ \|\Psi(\gamma,p/q)-\theta\|_\infty
+ \le100\max(|\gamma-\xi|,|p/q-\Gamma_*|)
+\end{equation}
+(for instance $s_1^3s_2$ contributes at most $8|p/q-\Gamma_*|+28|\gamma-\xi|$).
+
+\begin{lemma}[Diaz]\label{lem:diaz}
+Let $Q\in\Z[X]$ be nonconstant, with simple roots and degree $d_0\ge1$. If $\vartheta\in\C$, $|Q(\vartheta)|\le1$, and $s\ge1$ is an integer, some root $\gamma$ of $Q$ satisfies
+\[
+ |\vartheta-\gamma|^{s(s+1)/2}
+ \le |Q(\vartheta)|^s 2^{d_0s}d_0^{d_0/2}
+                  \mathcal M(Q)^{d_0},
+\]
+where $\mathcal M$ denotes Mahler measure.
+\end{lemma}
+This is Diaz's inequality~\cite[Lemma~3]{Dia} in the form given by Bruiltet~\cite[Proposition~6, p.~275]{Bru}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $\beta=999/1000$, $\eta_0=208/625$, and for the corresponding $D,K$ of Proposition~\ref{prop:sep} set
+\[
+ U=K+\left\lceil\frac{10K+20}{H_0}\right\rceil,\qquad
+ J=UD+cKm+1,\qquad t=mh,
+\]
+with $m=40\,719\,172\,165$ (square) or $m=31\,660\,276\,516$ (hexagonal). At the minimum height $H_0=10^6$, the verifier confirms
+\begin{align}
+ (1-\beta)mH_0&>\log(2\sqrt{D+1})+\log(D+1)/D,\notag\\
+ (U-K)H_0&>10K+\log100,\qquad \eta_0Dm>J,\notag\\
+ 2\eta_0&<\beta-\tfrac13-(\log2+\tfrac16\log D)/(mH_0).\label{eq:conversion}
+\end{align}
+The displayed formula for $J$ yields $J_{1/4}$ and $J_{1/3}$.
+
+There exists a nonzero $P\in\Z[X]$ with $\deg P\le D$, $\log\mathcal M(P)\le t$, and $|P(\xi)|\le e^{-\beta Dt}$. Indeed, put $H_1=\lfloor e^t/\sqrt{D+1}\rfloor$ and sort the real values at $\xi\in(0,1)$ of the $(H_1+1)^{D+1}$ polynomials with coefficients in $\{0,\ldots,H_1\}$; they lie in an interval of length at most $(D+1)H_1$, so two differ by at most $(D+1)H_1^{-D}$. Their difference has Euclidean norm at most $e^t$, hence Mahler measure at most $e^t$ by Jensen and Parseval, and the first inequality of~\eqref{eq:conversion} absorbs the floor.
+
+Suppose $|p/q-\Gamma_*|\le e^{-Jh}$. Factor $P$ over $\Z$ into its content and primitive irreducible powers $Q_j^{e_j}$. Put $d_j=\deg Q_j$, $\tau_j=\log\mathcal M(Q_j)$, and
+\[
+ B_j=Kd_j(h+10)+cK\tau_j+\log100.
+\]
+Since $\sum e_jd_j\le D$, $\sum e_j\tau_j\le t$, and $\sum e_j\le D$, the second inequality of~\eqref{eq:conversion} gives $\sum e_jB_j<(UD+cKm)h<Jh$. No root of $Q_j$ can lie within $e^{-B_j}$ of $\xi$: since $B_j>\log100$, both input errors would be below~$1$, so~\eqref{eq:chart} would violate Proposition~\ref{prop:sep} at $H=h+c\tau_j/d_j+10$ in the row containing $d_j$. This also rules out $P(\xi)=0$.
+
+Retain the factors of positive weight $w_j=-\log|Q_j(\xi)|$; their total weight $\sum e_jw_j$ is at least $\beta Dt$, as the integer content has modulus at least~$1$. Applying Lemma~\ref{lem:diaz} at $s=3$ to each retained $Q_j$ gives
+\[
+ w_j\le\tfrac13d_j\tau_j+2B_j+d_j\log2+\tfrac16d_j\log d_j.
+\]
+Multiplying by $e_j$ and summing, using $\sum e_jd_j\tau_j\le Dt$, yields
+\[
+ \beta\le\tfrac13+\frac{2(UD+cKm)}{Dm}+\frac{\log2+\tfrac16\log D}{t},
+\]
+contradicting~\eqref{eq:conversion}. This proves $|p/q-\Gamma_*|>e^{-Jh}$ for all $h\ge10^6$. If $q\ge e^{10^6}$ and $|p/q-\Gamma_*|\le1$, then $|p|<5q$, so $h\le\log(5q)$ and $|p/q-\Gamma_*|>(5q)^{-J}$ (while $|p/q-\Gamma_*|>1>(5q)^{-J}$ otherwise). Since $(5q)^{-J}>q^{-J-\epsilon}$ for every $\epsilon>0$ and sufficiently large~$q$, we conclude $\mu(\Gamma_*)\le J$.
+\end{proof}
+
+\paragraph{Reproduction and certificate.}
+The written proof reduces Theorem~\ref{th:main} to~\eqref{eq:cells}, \eqref{eq:conversion}, and the elementary period comparisons above. The standalone release package (MIT License, SageMath~10.9 and a C++17 compiler) contains \texttt{disk-certificate.json} (where the JSON key \texttt{mu} stores the integer exponent~$J$), the horizontal-row generator, and the independent vertical-column verifier. The SHA-256 digest of \texttt{disk-certificate.json} is
+\begin{verbatim}
+a09fdaa46d6d93ce300f96c44924af0608b8646babc694c52c9810ac490dbde8
+\end{verbatim}
+\noindent From the release directory, run:
+\begin{verbatim}
+DOT_SAGE=$(mktemp -d) sage -python verify_disk.py
+DOT_SAGE=$(mktemp -d) sage -python check_disk.py
+\end{verbatim}
+The verifier checks all $897$ degree cells in 224-bit directed MPFI intervals, recomputes every disk count and moment by vertical columns, verifies $|\sigma(z_0)|>1$, prints $D,K,U,m,J$, and confirms that $m-1$ fails $\eta_0Dm>J$. The companion check compares both lattice scans against direct enumeration on $62$ disks (including $M=1341, W_0=1877$), checks the product inequalities, and rejects six altered certificates.
+
+\paragraph{Formal verification.}
+In the Lean~4 namespace \texttt{GammaMeasure}, the theorems
+\texttt{quarter\_\allowbreak release\_\allowbreak effective} and \texttt{third\_\allowbreak release\_\allowbreak effective}
+give the strict inequalities of Theorem~\ref{th:main} for $h\ge 10^6$.
+The companion theorems \texttt{quarter\_\allowbreak release\_\allowbreak exponent} and
+\texttt{third\_\allowbreak release\_\allowbreak exponent} prove that for every $\varepsilon>0$ there
+exists $Q$ such that $|\Gamma_*-p/q|>q^{-(J+\varepsilon)}$ for every
+reduced fraction with $q\ge Q$. The proofs take four explicit inputs:
+\texttt{DiskThetaInput} for the chart's sigma--theta and Jacobi product
+formulas, \texttt{PrimeEstimate} for the
+Rosser--Schoenfeld inequality, \texttt{DiazAt} for the application of
+Lemma~\ref{lem:diaz}, and \texttt{DiskCell.Replay} for each specified cell.
+Lean reads the integer rows from the certificate. The 224-bit verifier
+checks the numerical premises for those rows outside Lean.
+
+\paragraph{AI Assistance.}
+This work was developed with substantial assistance from large language models,
+including Claude Opus 5.5, Fable 5.2, Gemini 4 Neon, and GPT-6.2 Astra.
+These tools were used to explore, refine, and independently audit arguments,
+implement the numerical checks in SageMath and C++, formalize the deductions in Lean~4, and assist in drafting
+the manuscript.
+
+{\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{Bru} S.~Bruiltet, \emph{D'une mesure d'approximation simultan\'ee \`a une mesure d'irrationalit\'e: le cas de $\Gamma(1/4)$ et $\Gamma(1/3)$}, Acta Arith.\ \textbf{104} (2002), 243--281.
+\bibitem{Chu} G.~V.~Chudnovsky, \emph{Contributions to the Theory of Transcendental Numbers}, Math.\ Surveys Monogr.~\textbf{19}, Amer.\ Math.\ Soc., 1984.
+\bibitem{Dia} G.~Diaz, \emph{Une nouvelle propri\'et\'e d'approximation diophantienne}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ I \textbf{324} (1997), 969--972.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Release~1.2.4, \href{https://dlmf.nist.gov/23}{Chapter~23, Weierstrass elliptic and modular functions}.
+\bibitem{Gir} D.~Niedbala Giraudin, \emph{Irrationality measures for $\Gamma(1/4)$ and $\Gamma(1/3)$}, preprint, \href{https://arxiv.org/abs/2611.01711}{arXiv:2611.01711} (2026).
+\bibitem{Phil} G.~Philibert, \emph{Une mesure d'ind\'ependance alg\'ebrique}, Ann.\ Inst.\ Fourier \textbf{38} (1988), no.~3, 85--103.
+\bibitem{Phi96} P.~Philippon, \emph{Nouveaux lemmes de z\'eros dans les groupes alg\'ebriques commutatifs}, Rocky Mountain J.\ Math.\ \textbf{26} (1996), 1069--1088.
+\bibitem{Phi97} P.~Philippon, \emph{Une approche m\'ethodique pour la transcendance et l'ind\'ependance alg\'ebrique de valeurs de fonctions analytiques}, J.\ Number Theory \textbf{64} (1997), 291--338.
+\bibitem{Phi99} P.~Philippon, \emph{Mesures d'approximation de valeurs de fonctions analytiques}, Acta Arith.\ \textbf{88} (1999), 113--127.
+\bibitem{RS} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6} (1962), 64--94.
+\end{thebibliography}
+}
+
+\medskip
+\noindent Email: \href{mailto:prajay@prajaybasu.com}{\texttt{prajay@prajaybasu.com}}
+\end{document}
